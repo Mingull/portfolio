@@ -36,9 +36,8 @@ export const GET = async (req: NextRequest) => {
 		di.postService.getPosts({ locale: locale!, cursor, limit: limit ? parseInt(limit) : undefined }),
 	);
 
-	if (error instanceof ZodError) {
+	if (error instanceof ZodError)
 		return json(badRequest({ message: "Invalid post data", title: "Validation Error", type: "validation", fields: { error: z.treeifyError(error) } }));
-	}
 
 	if (error) {
 		return json(
@@ -51,13 +50,7 @@ export const GET = async (req: NextRequest) => {
 		);
 	}
 
-	if (!data) {
-		return json(
-			noContent({
-				message: "No posts found",
-			}),
-		);
-	}
+	if (!data) return json(noContent({ message: "No posts found" }));
 
 	return json(ok({ message: "Posts fetched successfully", data }));
 };

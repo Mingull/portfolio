@@ -1,27 +1,14 @@
 {
-  "extends": "@mingull/typescript-config/nextjs.json",
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-    },
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "allowArbitraryExtensions": true
-  },
-  "include": [
-    "next-env.d.ts",
-    "next.config.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+	"extends": "@mingull/typescript-config/nextjs.json",
+	"compilerOptions": {
+		"declaration": false,
+		"declarationMap": false,
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+		"plugins": [{ "name": "next" }],
+		"allowArbitraryExtensions": true
+	},
+	"include": ["next-env.d.ts", "next.config.ts", ".next/types/**/*.ts"],
+	"exclude": ["node_modules"]
 }

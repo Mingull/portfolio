@@ -10,20 +10,20 @@
 		"start": "node dist/index.js"
 	},
 	"dependencies": {
-		"react": "^19.2.5",
-		"react-dom": "^19.2.5"
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
 		"@mingull/eslint-config": "workspace:*",
 		"@mingull/registry": "workspace:*",
 		"@mingull/typescript-config": "workspace:*",
-		"@tailwindcss/postcss": "^4.2.2",
-		"@turbo/gen": "^2.9.6",
-		"@types/node": "^25.6.0",
-		"@types/react": "^19.2.14",
-		"@types/react-dom": "^19.2.3",
-		"eslint": "^10.2.0",
-		"tsdown": "^0.21.8"
+		"@tailwindcss/postcss": "^4.3.3",
+		"@turbo/gen": "^2.11.10",
+		"@types/node": "^26.6.5",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"eslint": "^10.13.0",
+		"tsdown": "^0.23.3"
 	},
 	"exports": {
 		".": "./src/index.ts"

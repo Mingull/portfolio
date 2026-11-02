@@ -1,7 +1,6 @@
 {
 	"extends": "@mingull/typescript-config/nextjs.json",
 	"compilerOptions": {
-		"baseUrl": ".",
 		"paths": {
 			"@/*": ["./src/*"],
 			"@mingull/ui/*": ["../../packages/ui/src/*"]
@@ -9,14 +8,6 @@
 		"plugins": [{ "name": "next" }],
 		"allowArbitraryExtensions": true
 	},
-	"include": [
-		"next-env.d.ts",
-		"next.config.ts",
-		"**/*.ts",
-		"**/*.tsx",
-		".next/types/**/*.ts",
-	],
-	"exclude": [
-		"node_modules"
-	]
+	"include": ["next-env.d.ts", "next.config.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+	"exclude": ["node_modules"]
 }

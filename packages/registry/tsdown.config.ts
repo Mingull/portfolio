@@ -10,6 +10,6 @@ export default defineConfig({
 	treeshake: true,
 	shims: true,
 	unbundle: true, // 👈 disables bundling
-	skipNodeModulesBundle: true, // 👈 disables chunking
+	// skipNodeModulesBundle: true, // 👈 disables chunking
 	tsconfig: "tsconfig.json",
 });

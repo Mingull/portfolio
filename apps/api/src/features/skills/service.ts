@@ -4,7 +4,7 @@ import { SkillRepository } from "./repository";
 export const createSkillService = (skillRepo: SkillRepository) => ({
 	getSkills: async ({ locale }: { locale: string }) => {
 		const rows = await skillRepo.findMany({ locale });
-		const parsedSkills = rows
+		const normalizedSkills = rows
 			.map((row) => {
 				const translation = row.translations[0];
 				if (!translation) {
@@ -24,7 +24,7 @@ export const createSkillService = (skillRepo: SkillRepository) => ({
 			})
 			.filter((skill) => skill !== null);
 
-		return skillListContract.parseAsync({ skills: parsedSkills });
+		return skillListContract.parseAsync({ skills: normalizedSkills });
 	},
 });
 export type SkillService = ReturnType<typeof createSkillService>;

@@ -12,6 +12,6 @@ export default defineConfig({
 	treeshake: true,
 	shims: true,
 	unbundle: true,
-	skipNodeModulesBundle: true, // 👈 disables chunking
+	// skipNodeModulesBundle: true, // 👈 disables chunking
 	external: ["@mingull/registry"],
 });

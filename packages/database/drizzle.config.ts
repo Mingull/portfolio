@@ -10,8 +10,6 @@ const fileDir = dirname(filePath);
 // Load env from workspace/app locations to avoid package-level config drift.
 loadEnv({ path: resolve(fileDir, "../../apps/api/.env.local") });
 loadEnv({ path: resolve(fileDir, "../../apps/api/.env") });
-loadEnv({ path: resolve(fileDir, "../../.env.local") });
-loadEnv({ path: resolve(fileDir, "../../.env") });
 
 const databaseUrl = process.env.DATABASE_URL;
 

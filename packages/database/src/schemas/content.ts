@@ -1,11 +1,14 @@
 import { boolean, index, int, mysqlTable, timestamp, varchar } from "drizzle-orm/mysql-core";
 import { contentStatuses } from "./content-statuses";
+import { v7 as uuidv7 } from "uuid";
 import { contentTypes } from "./content-types";
 
 export const content = mysqlTable(
 	"content",
 	{
-		id: varchar("id", { length: 36 }).primaryKey(),
+		id: varchar("id", { length: 36 })
+			.primaryKey()
+			.$defaultFn(() => uuidv7()),
 
 		typeKey: varchar("type_key", { length: 50 })
 			.notNull()

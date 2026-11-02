@@ -1,7 +1,10 @@
-import { mysqlTable, varchar, int, datetime } from "drizzle-orm/mysql-core";
+import { datetime, int, mysqlTable, varchar } from "drizzle-orm/mysql-core";
+import { v7 as uuidv7 } from "uuid";
 
 export const skills = mysqlTable("skills", {
-	id: varchar("id", { length: 36 }).primaryKey(),
+	id: varchar("id", { length: 36 })
+		.primaryKey()
+		.$defaultFn(() => uuidv7()),
 
 	defaultLocale: varchar("default_locale", { length: 5 }).notNull(),
 	version: varchar("version", { length: 20 }).notNull(),

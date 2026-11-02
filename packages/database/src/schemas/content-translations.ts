@@ -1,10 +1,13 @@
 import { index, mysqlTable, text, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { v7 as uuidv7 } from "uuid";
 import { content } from "./content";
 
 export const contentTranslations = mysqlTable(
 	"content_translations",
 	{
-		id: varchar("id", { length: 36 }).primaryKey(),
+		id: varchar("id", { length: 36 })
+			.primaryKey()
+			.$defaultFn(() => uuidv7()),
 		contentId: varchar("content_id", { length: 36 })
 			.notNull()
 			.references(() => content.id, { onDelete: "cascade" }),
