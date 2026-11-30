@@ -64,7 +64,7 @@ export function createLibraryRegistry<const TNodes extends Record<string, Regist
 	const ttl = options?.ttl ?? 0;
 	const normalizedNameMap = new Map<string, TName>();
 	const resolvedNodes = Object.create(null) as Record<TName, NodeLoader<TNode>>;
-	const expandedNodes = {} as RegistryNodesWithAliases<TNodes>;
+	const expandedNodes: Record<string, NodeLoader<TNode>> = {};
 
 	const registerName = (lookupName: string, targetName: TName) => {
 		const normalizedLookupName = lookupName.toLowerCase();
@@ -83,17 +83,17 @@ export function createLibraryRegistry<const TNodes extends Record<string, Regist
 		const registryNode = node as RegistryNode<TNode>;
 		if (isNodeDefinition(registryNode)) {
 			resolvedNodes[key] = registryNode.value;
-			expandedNodes[key as keyof RegistryNodesWithAliases<TNodes>] = registryNode.value as RegistryNodesWithAliases<TNodes>[keyof RegistryNodesWithAliases<TNodes>];
+			expandedNodes[key] = registryNode.value;
 			registerName(key, key);
 			for (const alias of registryNode.aliases) {
 				registerName(String(alias), key);
-				expandedNodes[alias as keyof RegistryNodesWithAliases<TNodes>] = registryNode.value as RegistryNodesWithAliases<TNodes>[keyof RegistryNodesWithAliases<TNodes>];
+				expandedNodes[alias] = registryNode.value;
 			}
 			continue;
 		}
 
 		resolvedNodes[key] = registryNode as NodeLoader<TNode>;
-		expandedNodes[key as keyof RegistryNodesWithAliases<TNodes>] = registryNode as RegistryNodesWithAliases<TNodes>[keyof RegistryNodesWithAliases<TNodes>];
+		expandedNodes[key] = registryNode as NodeLoader<TNode>;
 		registerName(key, key);
 	}
 

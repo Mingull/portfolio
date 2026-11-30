@@ -1,7 +1,7 @@
 import { env } from "@/lib/env";
 import { projectContract, projectListContract } from "@mingull/contracts/projects";
-import { ProjectRepository } from "./repository";
 import { decodeCursor, encodeCursor } from "../utils";
+import { ProjectRepository } from "./repository";
 
 export const createProjectService = (projectRepo: ProjectRepository) => ({
 	getProjects: async ({ locale, cursor, limit = 10, order = "desc" }: { locale: string; cursor?: string; limit?: number; order?: "asc" | "desc" }) => {
@@ -38,10 +38,8 @@ export const createProjectService = (projectRepo: ProjectRepository) => ({
 		if (!translation) return null;
 
 		return projectContract.parseAsync({
-			...row,
-			tags: row.tags.map((tag) => tag.tag),
-			image: row.image ? `${env.BASE_API_URL}${row.image}` : null,
-			...translation,
+			project: { ...row, tags: row.tags.map((tag) => tag.tag), image: row.image ? `${env.BASE_API_URL}${row.image}` : null },
+			translation,
 		});
 	},
 });

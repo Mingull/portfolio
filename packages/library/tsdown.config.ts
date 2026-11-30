@@ -12,5 +12,5 @@ export default defineConfig({
 	shims: true,
 	// attw: true,
 	unbundle: true, // 👈 disables bundling
-	skipNodeModulesBundle: true, // 👈 disables chunking
+	// skipNodeModulesBundle: true, // 👈 disables chunking
 });

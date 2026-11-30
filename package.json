@@ -4,10 +4,10 @@
 	"scripts": {
 		"build": "turbo run build",
 		"dev": "turbo run dev",
-		"dev:cli": "turbo run dev --filter=wand-cli --filter=@mingull/cli-core",
 		"lint": "turbo run lint",
 		"test": "turbo run test",
 		"format": "prettier --write \"**/*.{ts,tsx,md}\"",
+		"drizzle": "pnpm --filter @mingull/database run drizzle",
 		"check-types": "turbo run check-types",
 		"changeset": "changeset",
 		"version:packages": "changeset version",
@@ -16,15 +16,15 @@
 		"db:seed": "node --env-file=.env --import=tsx packages/database/src/seed.ts"
 	},
 	"devDependencies": {
-		"@changesets/cli": "^2.30.0",
-		"dotenv-cli": "^11.0.0",
-		"prettier": "^3.8.3",
-		"prettier-plugin-tailwindcss": "^0.7.2",
-		"tsx": "^4.21.0",
-		"turbo": "^2.9.6",
-		"typescript": "6.0.2"
+		"@changesets/cli": "^3.1.0",
+		"dotenv-cli": "^11.1.0",
+		"prettier": "^3.10.1",
+		"prettier-plugin-tailwindcss": "^0.8.1",
+		"tsx": "^4.23.15",
+		"turbo": "2.11.14-canary.4",
+		"typescript": "7.0.2"
 	},
-	"packageManager": "pnpm@10.33.0",
+	"packageManager": "pnpm@12.23.0",
 	"engines": {
 		"node": ">=24"
 	}

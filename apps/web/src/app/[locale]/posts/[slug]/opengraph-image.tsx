@@ -40,7 +40,7 @@ export default async function Image({ params }: { params: Promise<Readonly<{ loc
 		);
 	}
 
-	const { title = "Untitled Post", author = "Mingull", publishedAt, updatedAt, image } = post.metadata;
+	const { title = "Untitled Post", author = "Mingull", publishedAt, updatedAt, image } = post;
 	const date = publishedAt ?? updatedAt;
 
 	return new ImageResponse(

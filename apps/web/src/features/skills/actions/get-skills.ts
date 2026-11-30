@@ -27,7 +27,7 @@ export const getSkills = async (locale: Locale): Promise<SkillListResponse> => {
 				skill: {
 					...skill.skill,
 					// because zod expects experienceYears to be a string to be able to validate it we need to make sure its a string
-					experienceYears: typeof experienceYears === "number" ? experienceYears.toString() : experienceYears,
+					experienceYears: typeof experienceYears === "string" ? new Date(experienceYears) : experienceYears,
 				},
 			};
 		}),

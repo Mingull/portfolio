@@ -1,8 +1,11 @@
-import { mysqlTable, varchar, text } from "drizzle-orm/mysql-core";
+import { mysqlTable, text, varchar } from "drizzle-orm/mysql-core";
+import { v7 as uuidv7 } from "uuid";
 import { skills } from "./skills";
 
 export const skillTranslations = mysqlTable("skill_translations", {
-	id: varchar("id", { length: 36 }).primaryKey(),
+	id: varchar("id", { length: 36 })
+		.primaryKey()
+		.$defaultFn(() => uuidv7()),
 
 	skillId: varchar("skill_id", { length: 36 })
 		.notNull()

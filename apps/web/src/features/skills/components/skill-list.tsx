@@ -7,8 +7,8 @@ import { AnimatePresence, m } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { z } from "zod";
-import { calculateYearsOfExperience, containerVariants } from "../utils";
 import { useAsyncIcon } from "../hooks/use-async-icon";
+import { calculateYearsOfExperience, containerVariants } from "../utils";
 import { CloseIcon } from "./close-icon";
 import { Skill } from "./skill";
 import "./skill.css";
@@ -19,7 +19,7 @@ export function SkillList({ skills }: { skills: z.infer<typeof skillContract>[] 
 	const ref = useRef<HTMLDivElement>(null);
 	const t = useTranslations("nav.skills");
 	const isActiveSkill = active && typeof active === "object";
-	const { IconComponent: ActiveIcon } = useAsyncIcon(isActiveSkill ? active.skill.icon : undefined);
+	const { ActiveIcon } = useAsyncIcon(isActiveSkill ? active.skill.icon : undefined);
 
 	useClickOutside(ref, () => setActive(null));
 
@@ -68,7 +68,7 @@ export function SkillList({ skills }: { skills: z.infer<typeof skillContract>[] 
 							className="bg-card flex h-full w-full max-w-125 flex-col overflow-hidden pt-6 sm:rounded-3xl md:h-fit md:max-h-[90%]"
 						>
 							<m.div layoutId={`image-${active.translation.name}-${id}`}>
-								<ActiveIcon className="h-80 w-full object-cover object-top sm:rounded-tl-lg sm:rounded-tr-lg lg:h-96" />
+								{ActiveIcon ? <ActiveIcon className="h-80 w-full object-cover object-top sm:rounded-tl-lg sm:rounded-tr-lg lg:h-96" /> : null}
 							</m.div>
 							<div>
 								<div className="flex items-start justify-between p-4">
@@ -104,7 +104,7 @@ export function SkillList({ skills }: { skills: z.infer<typeof skillContract>[] 
 										initial={{ opacity: 0 }}
 										animate={{ opacity: 1 }}
 										exit={{ opacity: 0 }}
-										className="flex h-40 flex-col items-start gap-4 overflow-auto pb-10 text-xs text-neutral-600 [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] [mask:linear-gradient(to_bottom,white,white,transparent)] [scrollbar-width:none] md:h-fit md:text-sm lg:text-base dark:text-neutral-400"
+										className="flex h-40 [scrollbar-width:none] flex-col items-start gap-4 overflow-auto pb-10 text-xs text-neutral-600 [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] [mask:linear-gradient(to_bottom,white,white,transparent)] md:h-fit md:text-sm lg:text-base dark:text-neutral-400"
 									>
 										{active.translation.content}
 									</m.div>

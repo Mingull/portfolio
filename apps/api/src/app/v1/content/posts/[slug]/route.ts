@@ -1,8 +1,7 @@
-import { env } from "@/lib/env";
 import { di } from "@/lib/inject";
 import { postContract } from "@mingull/contracts/posts";
 import { attempt } from "@mingull/error";
-import { badRequest, internalServerError, ok, notFound } from "@mingull/http";
+import { badRequest, internalServerError, notFound, ok } from "@mingull/http";
 import { json } from "@mingull/http/next";
 import { NextRequest } from "next/server";
 import { z, ZodError } from "zod";
@@ -40,14 +39,7 @@ export const GET = async (req: NextRequest, ctx: RouteContext<"/v1/content/posts
 		);
 	}
 
-	if (!data) {
-		return json(notFound({ message: "Post not found", title: "Not Found", type: "NotFound", fields: { slug: "No post found with the given slug" } }));
-	}
+	if (!data) return json(notFound({ message: "Post not found", title: "Not Found", type: "NotFound", fields: { slug: "No post found with the given slug" } }));
 
-	return json(
-		ok({
-			message: "Post fetched successfully",
-			data,
-		}),
-	);
+	return json(ok({ message: "Post fetched successfully", data }));
 };

@@ -44,5 +44,5 @@ export function useAsyncIcon(iconName?: string) {
 		};
 	}, [iconName]);
 
-	return { IconComponent, loading, error };
+	return { ActiveIcon: IconComponent, loading, error };
 }

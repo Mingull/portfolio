@@ -10,9 +10,11 @@ export const itemVariants = {
 	show: { opacity: 1, y: 0 },
 };
 
-export const calculateYearsOfExperience = (years: number): { years: number; months: number } => {
-	const months = Math.round(years * 12);
-	const y = Math.floor(months / 12);
-	const m = months % 12;
+export const calculateYearsOfExperience = (years: Date): { years: number; months: number } => {
+	const now = new Date();
+	const diffInMonths = (now.getFullYear() - years.getFullYear()) * 12 + (now.getMonth() - years.getMonth());
+	const y = Math.floor(diffInMonths / 12);
+	const m = diffInMonths % 12;
+
 	return { years: y, months: m };
 };

@@ -3,7 +3,11 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
 	/* config options here */
+	experimental: {
+		agentUpgrade: "security",
+	},
 	cacheComponents: true,
+	partialPrefetching: true,
 	transpilePackages: ["next-mdx-remote"],
 	images: {
 		unoptimized: process.env.NODE_ENV !== "production", // Disable optimization in development for faster builds
