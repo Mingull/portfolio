@@ -105,7 +105,6 @@ jobs:
                       filter: ./apps/web
         env:
             NEXT_PUBLIC_BASE_URL: http://localhost:3000
-            API_URL: http://localhost:3001/v1
             BASE_API_URL: http://localhost:3001
             FULL_API_URL: http://localhost:3001/v1
             DATABASE_URL: mysql://root:root@127.0.0.1:3306/portfolio

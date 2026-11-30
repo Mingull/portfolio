@@ -8,7 +8,7 @@ export const env = createEnv({
 		BASE_URL: z.url(),
 	},
 	server: {
-		API_URL: z.url(),
+		FULL_API_URL: z.url(),
 	},
 	experimental__runtimeEnv: {
 		BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,

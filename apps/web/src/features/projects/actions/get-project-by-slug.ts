@@ -7,7 +7,7 @@ import { Locale } from "next-intl";
 import { ProjectResponse } from "../types";
 
 export const getProjectBySlug = async (locale: Locale, slug: string): Promise<ProjectResponse | null> => {
-	const result = await fetch(`${env.API_URL}/content/projects/${slug}?locale=${locale}`).then((res) => res.json() as Promise<ApiResult<ProjectResponse>>);
+	const result = await fetch(`${env.FULL_API_URL}/content/projects/${slug}?locale=${locale}`).then((res) => res.json() as Promise<ApiResult<ProjectResponse>>);
 
 	if (result?.status !== statusOf("Ok") || result?.statusCode !== phraseOf("Ok")) {
 		console.log("Error fetching projects:", result?.message);
