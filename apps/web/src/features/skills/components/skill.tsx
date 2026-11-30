@@ -1,14 +1,13 @@
 "use client";
 
-import { SetStateAction } from "react";
-import { z } from "zod";
-import { m } from "motion/react";
-import { itemVariants } from "../utils";
 import { skillContract } from "@mingull/contracts/skills";
 import { buttonVariants } from "@mingull/ui/components/button";
 import { cn } from "@mingull/ui/lib/utils";
+import { m } from "motion/react";
+import { SetStateAction } from "react";
+import { z } from "zod";
 import { useAsyncIcon } from "../hooks/use-async-icon";
-
+import { itemVariants } from "../utils";
 
 export const Skill = ({
 	setActive,
@@ -18,7 +17,7 @@ export const Skill = ({
 	id: string;
 	setActive: (value: SetStateAction<boolean | z.infer<typeof skillContract> | null>) => void;
 }) => {
-	const { IconComponent } = useAsyncIcon(skill.skill.icon);
+	const { ActiveIcon } = useAsyncIcon(skill.skill.icon);
 	const baseId = `skill-${skill.skill.id}-${id}`;
 	const titleId = `${baseId}-title`;
 	const descriptionId = `${baseId}-description`;
@@ -38,32 +37,19 @@ export const Skill = ({
 				{skill.translation.name} - {skill.translation.summary}
 			</a>
 			<div className="flex w-full flex-col gap-4">
-				{IconComponent && (
+				{ActiveIcon && (
 					<m.div layoutId={`image-${baseId}`}>
-						<IconComponent className="h-36 w-full rounded-lg object-cover object-top" />
+						<ActiveIcon className="h-36 w-full rounded-lg object-cover object-top" />
 					</m.div>
 				)}
 				<div className="flex flex-col items-center justify-center">
-					<m.h3
-						layoutId={`title-${baseId}`}
-						id={titleId}
-						className="text-foreground text-center text-base font-medium"
-					>
+					<m.h3 layoutId={`title-${baseId}`} id={titleId} className="text-foreground text-center text-base font-medium">
 						{skill.translation.name}
 					</m.h3>
-					<m.p
-						layoutId={`description-${baseId}`}
-						id={descriptionId}
-						className="text-muted-foreground text-center text-base"
-					>
+					<m.p layoutId={`description-${baseId}`} id={descriptionId} className="text-muted-foreground text-center text-base">
 						{skill.translation.summary}
 					</m.p>
-					<m.a
-						layoutId={`cta-${baseId}`}
-						href={skill.translation.ctaLink}
-						target="_blank"
-						className={cn(buttonVariants({ size: "sm", className: "hidden" }))}
-					>
+					<m.a layoutId={`cta-${baseId}`} href={skill.translation.ctaLink} target="_blank" className={cn(buttonVariants({ size: "sm", className: "hidden" }))}>
 						{skill.translation.ctaText}
 					</m.a>
 				</div>
