@@ -1,6 +1,8 @@
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
 
+console.log(process.env);
+
 export const env = createEnv({
 	shared: {
 		BASE_URL: z.url(),
