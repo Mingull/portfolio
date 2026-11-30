@@ -8,11 +8,17 @@ if (!databaseUrl) {
 	throw new Error("DATABASE_URL is not set");
 }
 
-const pool = mysql.createPool(databaseUrl);
+const pool = mysql.createPool({
+	uri: databaseUrl,
+	charset: "utf8mb4",
+	supportBigNumbers: true,
+	bigNumberStrings: true,
+});
 
 export const db = drizzle({
 	client: pool.pool,
 	relations,
+	logger: true,
 });
 
 export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];

@@ -7,6 +7,7 @@
 		"lint": "turbo run lint",
 		"test": "turbo run test",
 		"format": "prettier --write \"**/*.{ts,tsx,md}\"",
+		"drizzle": "pnpm --filter @mingull/database run drizzle",
 		"check-types": "turbo run check-types",
 		"changeset": "changeset",
 		"version:packages": "changeset version",
@@ -20,7 +21,7 @@
 		"prettier": "^3.10.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
 		"tsx": "^4.23.15",
-		"turbo": "^2.11.10",
+		"turbo": "2.11.14-canary.4",
 		"typescript": "7.0.2"
 	},
 	"packageManager": "pnpm@12.23.0",

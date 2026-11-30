@@ -8,21 +8,16 @@ const filePath = fileURLToPath(import.meta.url);
 const fileDir = dirname(filePath);
 
 // Load env from workspace/app locations to avoid package-level config drift.
-loadEnv({ path: resolve(fileDir, "../../apps/api/.env.local") });
-loadEnv({ path: resolve(fileDir, "../../apps/api/.env") });
+loadEnv({ path: [resolve(fileDir, "../../apps/api/.env"), resolve(fileDir, "../../apps/api/.env.local")] });
 
 const databaseUrl = process.env.DATABASE_URL;
 
-if (!databaseUrl) {
-	throw new Error("DATABASE_URL is required for drizzle-kit");
-}
+if (!databaseUrl) throw new Error("DATABASE_URL is required for drizzle-kit");
 
 export default defineConfig({
 	dialect: "mysql",
 	schema: "src/schemas/index.ts",
 	out: "./migrations",
-	dbCredentials: {
-		url: databaseUrl,
-	},
+	dbCredentials: { url: databaseUrl },
 	verbose: true,
 });
