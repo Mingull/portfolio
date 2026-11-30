@@ -7,7 +7,7 @@ import { ProjectsResponse } from "../types";
 import { projectListContract } from "@mingull/contracts/projects";
 
 export const getProjects = async (locale: Locale, limit?: number): Promise<ProjectsResponse> => {
-	const result = await fetch(`${env.API_URL}/content/projects?limit=${limit ?? 10}&locale=${locale}`).then((res) => res.json() as Promise<ApiResult<ProjectsResponse>>);
+	const result = await fetch(`${env.FULL_API_URL}/content/projects?limit=${limit ?? 10}&locale=${locale}`).then((res) => res.json() as Promise<ApiResult<ProjectsResponse>>);
 
 	if (result?.status !== statusOf("Ok") || result?.statusCode !== phraseOf("Ok")) {
 		console.log("Error fetching projects:", result?.message);

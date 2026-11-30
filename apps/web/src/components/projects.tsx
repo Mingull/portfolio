@@ -2,6 +2,7 @@
 import { Link } from "@/i18n/navigation";
 import { useFormatDate } from "@/lib/utils";
 import { projectMetadataSchema } from "@/schemas/projects";
+import { projectListItemContract } from "@mingull/contracts/projects";
 import { AspectRatio } from "@mingull/ui/c/aspect-ratio";
 import { Badge } from "@mingull/ui/c/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@mingull/ui/c/card";
@@ -10,7 +11,7 @@ import { z } from "zod";
 
 type ProjectMetadata = z.infer<typeof projectMetadataSchema>;
 
-export function Projects({ projects }: { projects?: ProjectMetadata[] }) {
+export function Projects({ projects }: { projects?: z.infer<typeof projectListItemContract>[] }) {
 	const formatDate = useFormatDate();
 
 	if (!projects || projects.length === 0) {
@@ -48,8 +49,8 @@ export function Projects({ projects }: { projects?: ProjectMetadata[] }) {
 						</CardContent>
 						<CardFooter className="flex flex-wrap gap-1">
 							{project.tags?.map((tag) => (
-								<Badge key={tag} variant="outline" className="text-xs">
-									{tag}
+								<Badge key={tag.slug} variant="outline" className="text-xs">
+									{tag.name}
 								</Badge>
 							))}
 						</CardFooter>

@@ -27,8 +27,7 @@ export default async function Post({ params }: PageProps<"/[locale]/posts/[slug]
 
 	if (!post) notFound();
 
-	const { metadata, content } = post;
-	const { title, image, author, publishedAt } = metadata;
+	const { title, image, author, publishedAt, body } = post;
 
 	const isScheduled = !publishedAt || new Date(publishedAt).getTime() > Date.now();
 
@@ -81,7 +80,7 @@ export default async function Post({ params }: PageProps<"/[locale]/posts/[slug]
 						</section>
 					}
 				>
-					<MDXContent source={content} />
+					<MDXContent source={body} />
 				</Suspense>
 			</main>
 			{/* <footer className="mt-16"><NewsletterForm /></footer> */}

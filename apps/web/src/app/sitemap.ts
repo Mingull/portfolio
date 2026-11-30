@@ -1,8 +1,8 @@
 import { getPosts } from "@/features/posts/actions/get-posts";
 import { getProjects } from "@/features/projects/actions/get-projects";
-import { env } from "@/lib/env";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { env } from "@/lib/env";
 import { MetadataRoute } from "next";
 import { Locale } from "next-intl";
 
@@ -11,34 +11,36 @@ const baseUrl = env.BASE_URL;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const allPosts = (await Promise.all(routing.locales.map(getPosts))).flat();
 	const postMap = new Map<string, Date>();
-	for (const post of allPosts) {
-		const existing = postMap.get(post.slug);
+	for (const { posts } of allPosts)
+		for (const post of posts) {
+			const existing = postMap.get(post.slug);
 
-		const dateString = post.updatedAt ?? post.publishedAt;
-		if (!dateString) continue;
+			const dateString = post.updatedAt ?? post.publishedAt;
+			if (!dateString) continue;
 
-		const updatedAt = new Date(dateString);
-		if (!existing || updatedAt > existing) {
-			postMap.set(post.slug, updatedAt);
+			const updatedAt = new Date(dateString);
+			if (!existing || updatedAt > existing) {
+				postMap.set(post.slug, updatedAt);
+			}
 		}
-	}
 	const postsSlugsEntries = Array.from(postMap.entries())
 		.map(([slug, lastModified]) => getEntries({ pathname: "/posts/[slug]", params: { slug } }, { lastModified }))
 		.flat();
 
 	const allProjects = (await Promise.all(routing.locales.map(getProjects))).flat();
 	const projectMap = new Map<string, Date>();
-	for (const project of allProjects) {
-		const existing = projectMap.get(project.slug);
+	for (const { projects } of allProjects)
+		for (const project of projects) {
+			const existing = projectMap.get(project.slug);
 
-		const dateString = project.updatedAt ?? project.publishedAt;
-		if (!dateString) continue;
+			const dateString = project.updatedAt ?? project.publishedAt;
+			if (!dateString) continue;
 
-		const updatedAt = new Date(dateString);
-		if (!existing || updatedAt > existing) {
-			projectMap.set(project.slug, updatedAt);
+			const updatedAt = new Date(dateString);
+			if (!existing || updatedAt > existing) {
+				projectMap.set(project.slug, updatedAt);
+			}
 		}
-	}
 	const projectsSlugsEntries = Array.from(projectMap.entries())
 		.map(([slug, lastModified]) => getEntries({ pathname: "/projects/[slug]", params: { slug } }, { lastModified }))
 		.flat();

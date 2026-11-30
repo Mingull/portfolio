@@ -104,9 +104,9 @@ jobs:
                     - name: web
                       filter: ./apps/web
         env:
-            API_URL: https://example.com
-            BASE_API_URL: https://api.example.com
-            FULL_API_URL: https://api.example.com/v1
+            NEXT_PUBLIC_BASE_URL: http://localhost:3000
+            BASE_API_URL: http://localhost:3001
+            FULL_API_URL: http://localhost:3001/v1
             DATABASE_URL: mysql://root:root@127.0.0.1:3306/portfolio
             NEXT_PUBLIC_BETTER_AUTH_URL: https://example.com
             BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}

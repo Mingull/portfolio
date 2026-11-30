@@ -8,7 +8,7 @@ import { Locale } from "next-intl";
 import type { SkillListResponse } from "../types";
 
 export const getSkills = async (locale: Locale): Promise<SkillListResponse> => {
-	const result = await fetch(`${env.API_URL}/skills?locale=${locale}`).then((res) => res.json() as Promise<ApiResult<SkillListResponse>>);
+	const result = await fetch(`${env.FULL_API_URL}/skills?locale=${locale}`).then((res) => res.json() as Promise<ApiResult<SkillListResponse>>);
 
 	if (result?.status !== statusOf("Ok") || result?.statusCode !== phraseOf("Ok")) {
 		return { skills: [] };

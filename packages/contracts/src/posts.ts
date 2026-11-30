@@ -81,16 +81,19 @@ export const postContract = z.object({
 		})
 		.pick({
 			id: true,
+			author: true,
 			readingTime: true,
 			featured: true,
 			image: true,
 			publishedAt: true,
+			createdAt: true,
+			updatedAt: true,
 		})
 		.extend({
-			type: z.object({
-				key: z.string(),
-				label: z.string(),
-			}),
+			// type: z.object({
+			// 	key: z.string(),
+			// 	label: z.string(),
+			// }),
 			tags: selectTagsSchema.omit({ id: true }).array(),
 			status: selectContentStatusesSchema.pick({ key: true, label: true }),
 		}).shape,

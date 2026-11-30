@@ -7,7 +7,7 @@ import { phraseOf, statusOf, type ApiResult } from "@mingull/http";
 import { Locale } from "next-intl";
 
 export const getPostBySlug = async (locale: Locale, slug: string): Promise<PostResponse | null> => {
-	const result = await fetch(`${env.API_URL}/portfolio/content/posts/${slug}?locale=${locale}`).then((res) => res.json() as Promise<ApiResult<PostResponse>>);
+	const result = await fetch(`${env.FULL_API_URL}/portfolio/content/posts/${slug}?locale=${locale}`).then((res) => res.json() as Promise<ApiResult<PostResponse>>);
 
 	if (result?.status !== statusOf("Ok") || result?.statusCode !== phraseOf("Ok")) {
 		console.log("Error fetching posts:", result?.message);

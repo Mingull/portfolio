@@ -6,7 +6,7 @@ import { Projects } from "./projects";
 export default async function RecentProjects() {
 	const locale = await getLocale();
 	const t = await getTranslations("nav.projects");
-	const projects = await getProjects(locale, 4);
+	const projects = (await getProjects(locale, 4)).projects;
 
 	const isEmpty = projects.length === 0;
 
