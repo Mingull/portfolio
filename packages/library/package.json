@@ -10,14 +10,14 @@
 	"dependencies": {
 		"@paralleldrive/cuid2": "^3.3.0",
 		"clsx": "^2.1.1",
-		"tailwind-merge": "^3.7.0"
+		"tailwind-merge": "^3.7.1"
 	},
 	"devDependencies": {
 		"@mingull/eslint-config": "workspace:*",
 		"@mingull/typescript-config": "workspace:*",
-		"@types/node": "^26.6.5",
-		"eslint": "^10.13.0",
-		"tsdown": "^0.23.3"
+		"@types/node": "^26.6.11",
+		"eslint": "^10.16.0",
+		"tsdown": "^0.23.7"
 	},
 	"exports": {
 		".": "./src/index.ts",

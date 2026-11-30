@@ -5,6 +5,9 @@ const httpSrc = "../../packages/http/src";
 
 // In dev, use the @mingull/http source (so its "@/" alias works and edits are instant) instead of dist.
 const config = (phase: string): NextConfig => ({
+	experimental: {
+		agentUpgrade: "security",
+	},
 	turbopack:
 		phase === PHASE_DEVELOPMENT_SERVER ?
 			{

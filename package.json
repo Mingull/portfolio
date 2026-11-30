@@ -15,15 +15,15 @@
 		"db:seed": "node --env-file=.env --import=tsx packages/database/src/seed.ts"
 	},
 	"devDependencies": {
-		"@changesets/cli": "^3.0.3",
-		"dotenv-cli": "^11.0.0",
-		"prettier": "^3.9.10",
+		"@changesets/cli": "^3.1.0",
+		"dotenv-cli": "^11.1.0",
+		"prettier": "^3.10.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
 		"tsx": "^4.23.15",
 		"turbo": "^2.11.10",
-		"typescript": "6.0.3"
+		"typescript": "7.0.2"
 	},
-	"packageManager": "pnpm@12.16.1",
+	"packageManager": "pnpm@12.23.0",
 	"engines": {
 		"node": ">=24"
 	}
