@@ -5,3 +5,11 @@ allowBuilds:
     "@parcel/watcher": true
     "@swc/core": true
     esbuild: true
+permissions:
+    drizzle-kit:
+        skills: true
+    tsdown:
+        skills: true
+skills:
+    dirs:
+        - .agents/skills

@@ -29,10 +29,14 @@ export const getPosts = async (locale: Locale, limit?: number): Promise<PostsRes
 		...result.data,
 		posts: result.data.posts.map((post) => {
 			const publishedAt = post.publishedAt;
+			const createdAt = post.createdAt;
+			const updatedAt = post.updatedAt;
 
 			return {
 				...post,
 				publishedAt: typeof publishedAt === "string" || typeof publishedAt === "number" ? new Date(publishedAt) : publishedAt,
+				createdAt: typeof createdAt === "string" || typeof createdAt === "number" ? new Date(createdAt) : createdAt,
+				updatedAt: typeof updatedAt === "string" || typeof updatedAt === "number" ? new Date(updatedAt) : updatedAt,
 			};
 		}),
 	};
