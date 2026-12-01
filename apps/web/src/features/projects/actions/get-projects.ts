@@ -1,10 +1,10 @@
 "use server";
 
 import { env } from "@/lib/env";
+import { projectListContract } from "@mingull/contracts/projects";
 import { phraseOf, statusOf, type ApiResult } from "@mingull/http";
 import { Locale } from "next-intl";
 import { ProjectsResponse } from "../types";
-import { projectListContract } from "@mingull/contracts/projects";
 
 export const getProjects = async (locale: Locale, limit?: number): Promise<ProjectsResponse> => {
 	const result = await fetch(`${env.FULL_API_URL}/content/projects?limit=${limit ?? 10}&locale=${locale}`).then((res) => res.json() as Promise<ApiResult<ProjectsResponse>>);
@@ -26,10 +26,14 @@ export const getProjects = async (locale: Locale, limit?: number): Promise<Proje
 		...result.data,
 		projects: result.data.projects.map((project) => {
 			const publishedAt = project.publishedAt;
+			const createdAt = project.createdAt;
+			const updatedAt = project.updatedAt;
 
 			return {
 				...project,
 				publishedAt: typeof publishedAt === "string" || typeof publishedAt === "number" ? new Date(publishedAt) : publishedAt,
+				createdAt: typeof createdAt === "string" || typeof createdAt === "number" ? new Date(createdAt) : createdAt,
+				updatedAt: typeof updatedAt === "string" || typeof updatedAt === "number" ? new Date(updatedAt) : updatedAt,
 			};
 		}),
 	};

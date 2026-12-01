@@ -3,6 +3,7 @@
 	"ui": "tui",
 	"globalEnv": [
 		"NODE_ENV",
+		"NEXT_PUBLIC_BASE_URL",
 		"BASE_API_URL",
 		"FULL_API_URL",
 		"DATABASE_URL",

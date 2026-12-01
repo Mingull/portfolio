@@ -1,4 +1,4 @@
-name: Build Next Apps
+name: "CI: Build Next Apps"
 
 on:
     push:
@@ -9,10 +9,17 @@ on:
             - "apps/**"
             - "packages/**"
             - "pnpm-lock.yaml"
-            - ".github/workflows/**"
+            - "pnpm-workspace.yaml"
+            - "package.json"
+            - "turbo.json"
+            - ".github/**"
 
 permissions:
     contents: read
+
+concurrency:
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
 
 jobs:
     test:
@@ -32,6 +39,7 @@ jobs:
         runs-on: ubuntu-latest
         needs: test
         timeout-minutes: 20
+
         steps:
             - name: Checkout
               uses: actions/checkout@v6.0.2
@@ -52,7 +60,7 @@ jobs:
             DATABASE_URL: mysql://root:root@127.0.0.1:3306/portfolio
         services:
             mysql:
-                image: mysql:8.4.8
+                image: mysql:8.4.11
                 env:
                     MYSQL_ROOT_PASSWORD: root
                     MYSQL_DATABASE: portfolio
@@ -88,6 +96,7 @@ jobs:
             - name: Print MySQL logs on failure
               if: failure()
               run: docker logs ${{ job.services.mysql.id }} || true
+
     build-apps:
         needs:
             - test
@@ -95,14 +104,17 @@ jobs:
             - database-migrations
         runs-on: ubuntu-latest
         timeout-minutes: 30
+
         strategy:
             fail-fast: false
             matrix:
                 include:
                     - name: api
                       filter: ./apps/api
+
                     - name: web
                       filter: ./apps/web
+
         env:
             NEXT_PUBLIC_BASE_URL: http://localhost:3000
             BASE_API_URL: http://localhost:3001
@@ -116,6 +128,7 @@ jobs:
             GITHUB_CLIENT_SECRET: ${{ secrets.GH_CLIENT_SECRET }}
             GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
             GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+
         steps:
             - name: Checkout
               uses: actions/checkout@v6.0.2
