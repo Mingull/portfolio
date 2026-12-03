@@ -12,12 +12,18 @@
 			"recent": "Recente Projecten",
 			"back": "Terug naar projecten",
 			"view-all": "Bekijk alle projecten",
+			"live-link": "Live website",
+			"repo-link": "Broncode",
 			"no-recent-projects": "Geen recente projecten om weer te geven"
 		},
 		"skills": {
 			"title": "Vaardigheden",
 			"version": "<strong>Versie:</strong> {version}",
 			"experience": "<strong>Ervaring:</strong> {years, plural, =1 {# Jaar} other {# Jaren}} {months, plural, =0 {0 Maanden} =1 {# Maand} other {# Maanden}}"
+		},
+		"experience": {
+			"title": "Ervaring",
+			"subtitle": "Mijn professionele reis en belangrijke mijlpalen"
 		},
 		"about": {
 			"title": "Over Mij",

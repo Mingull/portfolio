@@ -3,48 +3,44 @@
 import { Link } from "@/i18n/navigation";
 import { useFormatDate } from "@/lib/utils";
 import { postsListItemContract } from "@mingull/contracts/posts";
-import { AspectRatio } from "@mingull/ui/c/aspect-ratio";
 import { Badge } from "@mingull/ui/c/badge";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@mingull/ui/c/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@mingull/ui/c/card";
 import Image from "next/image";
 import { z } from "zod";
 
 export function PostItem({ post }: { post: z.infer<typeof postsListItemContract> }) {
 	const formatDate = useFormatDate();
 	return (
-		<Link key={post.slug} href={{ pathname: "/posts/[slug]", params: { slug: post.slug } }} className="group" aria-label={`View post: ${post.title}`}>
-			<Card className="relative overflow-hidden pt-0">
-				{post.image ?
-					<div className="relative mb-6 h-60">
-						<AspectRatio ratio={16 / 9} className="overflow-hidden rounded-t-xl">
+		<Link href={{ pathname: "/posts/[slug]", params: { slug: post.slug } }} className="group block h-full">
+			<Card className="h-full transition-shadow hover:shadow-lg">
+				<CardHeader className="flex flex-row items-start justify-between gap-4">
+					<div className="flex min-w-0 flex-col gap-2">
+						{post.publishedAt && <CardDescription>{formatDate(post.publishedAt)}</CardDescription>}
+						<CardTitle>{post.title}</CardTitle>
+					</div>
+					{post.image && (
+						<div className="relative size-20 shrink-0 overflow-hidden rounded-lg">
 							<Image
 								src={post.image}
-								alt={post.title ?? ""}
-								className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+								alt=""
+								className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
 								fill
+								sizes="80px"
 								loading="lazy"
 							/>
-						</AspectRatio>
-					</div>
-				:	null}
-
-				<CardHeader>
-					<CardTitle>{post.title}</CardTitle>
-					<CardDescription>{post.publishedAt ? formatDate(post.publishedAt) : null}</CardDescription>
+						</div>
+					)}
 				</CardHeader>
-
-				<CardContent>
+				<CardContent className="flex flex-col gap-4">
 					<p className="text-muted-foreground line-clamp-2 text-sm">{post.summary}</p>
+					<div className="flex flex-wrap gap-1">
+						{post.tags.map((tag) => (
+							<Badge key={tag.slug} variant="outline">
+								{tag.name}
+							</Badge>
+						))}
+					</div>
 				</CardContent>
-
-				{/* Optional footer, e.g. tags or read time if you want */}
-				<CardFooter className="flex flex-wrap gap-1">
-					{post.tags.map((tag) => (
-						<Badge key={tag.slug} variant="outline" className="text-xs">
-							{tag.name}
-						</Badge>
-					))}
-				</CardFooter>
 			</Card>
 		</Link>
 	);

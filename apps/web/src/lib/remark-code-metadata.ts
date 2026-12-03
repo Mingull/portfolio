@@ -8,9 +8,7 @@ interface TreeNode {
 }
 
 /**
- * Remark plugin to extract filename from code block metadata
- * Usage: ```typescript filename="src/example.ts"
- *        or ```typescript src/example.ts
+ * Extract filename and highlighted lines from code block metadata.
  */
 export const remarkCodeMetadata = () => {
 	return (tree: TreeNode) => {
@@ -30,14 +28,20 @@ export const remarkCodeMetadata = () => {
 					}
 				}
 
-				if (filename) {
+				const highlightMatch = node.meta.match(/(?:^|\s)highlight=(["'])(.*?)\1(?=\s|$)/);
+				if (!highlightMatch && /(?:^|\s)highlight=/.test(node.meta)) {
+					throw new Error("Code block highlight metadata must be a quoted list of line numbers or ranges");
+				}
+
+				if (filename || highlightMatch) {
 					if (!node.data) {
 						node.data = {};
 					}
 					if (!node.data.hProperties) {
 						node.data.hProperties = {};
 					}
-					node.data.hProperties["data-filename"] = filename;
+					if (filename) node.data.hProperties["data-filename"] = filename;
+					if (highlightMatch) node.data.hProperties["data-highlight"] = highlightMatch[2];
 				}
 			}
 
@@ -47,3 +51,20 @@ export const remarkCodeMetadata = () => {
 		walk(tree);
 	};
 };
+
+export function parseHighlightedLines(value: string, lineCount: number): Set<number> {
+	const highlightedLines = new Set<number>();
+	for (const part of value.split(",")) {
+		const match = part.trim().match(/^([1-9]\d*)(?:-([1-9]\d*))?$/);
+		if (!match) throw new Error(`Invalid code block highlight range: "${part}"`);
+
+		const start = Number(match[1]);
+		const end = Number(match[2] ?? match[1]);
+		if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || end > lineCount) {
+			throw new Error(`Code block highlight range "${part}" is outside lines 1-${lineCount}`);
+		}
+
+		for (let line = start; line <= end; line++) highlightedLines.add(line);
+	}
+	return highlightedLines;
+}

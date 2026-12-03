@@ -1,23 +1,23 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
-import { cn } from "@mingull/ui/lib/utils";
 import { GitHubIcon, MingullIcon } from "@mingull/icons";
 import { Button } from "@mingull/ui/c/button";
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@mingull/ui/c/sheet";
+import { cn } from "@mingull/ui/lib/utils";
 import { MenuIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
+import NextLink from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { ComponentProps, Suspense } from "react";
 import { LanguageSelector } from "./language-selector";
 import { ThemeToggle } from "./theme-toggle";
-import NextLink from "next/link";
-import { useTranslations } from "next-intl";
 
 export default function Header() {
 	const t = useTranslations("nav");
 	return (
 		<header className="border-border bg-background/70 fixed top-0 z-50 w-full border-b backdrop-blur-md md:inset-x-0">
-			<nav aria-label="Main navigation" className="container flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6 xl:max-w-screen-2xl">
+			<nav aria-label="Main navigation" className="flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
 				<div className="flex items-center justify-between sm:justify-start sm:gap-8">
 					<Link
 						href="/"

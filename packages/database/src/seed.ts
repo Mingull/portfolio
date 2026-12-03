@@ -1,26 +1,30 @@
 import { reset } from "drizzle-seed";
+import { v7 as uuid } from "uuid";
+import { CONTENT_TYPES } from ".";
 import { db, DBLike } from "./client";
 import * as schema from "./schemas";
-import { CONTENT_TYPES } from ".";
 
 const TAG_IDS = {
-	javascript: crypto.randomUUID(),
-	typescript: crypto.randomUUID(),
-	react: crypto.randomUUID(),
-	nextjs: crypto.randomUUID(),
-	nodejs: crypto.randomUUID(),
-	drizzle: crypto.randomUUID(),
+	javascript: uuid(),
+	typescript: uuid(),
+	react: uuid(),
+	nextjs: uuid(),
+	nodejs: uuid(),
+	drizzle: uuid(),
 } as const;
 
 const CONTENT_IDS = {
-	postDrizzle: crypto.randomUUID(),
-	postServerActions: crypto.randomUUID(),
-	projectPortfolio: crypto.randomUUID(),
+	postDrizzle: uuid(),
+	postServerActions: uuid(),
+	projectPortfolio: uuid(),
+	projectMCUTracker: uuid(),
 } as const;
 
 const SKILL_IDS = {
-	typescript: crypto.randomUUID(),
-	nextjs: crypto.randomUUID(),
+	typescript: uuid(),
+	nextjs: uuid(),
+	nodejs: uuid(),
+	drizzle: uuid(),
 } as const;
 
 function logStep(message: string) {
@@ -117,9 +121,22 @@ async function seedContent(db: DBLike, content: typeof schema.content) {
 			image: "/images/projects/ecommerce-store.jpg",
 			featured: true,
 			repoUrl: "https://github.com/mingull/mingull-portfolio",
-			liveUrl: "https://mingull.dev",
+			liveUrl: "https://mingull.nl",
 			year: 2026,
 			publishedAt: new Date("2026-02-03T14:00:00Z"),
+		},
+		{
+			id: CONTENT_IDS.projectMCUTracker,
+			typeKey: CONTENT_TYPES.PROJECT,
+			statusKey: "PUBLISHED",
+			author: "Mingull",
+			defaultLocale: "en",
+			image: "/images/projects/mcu-tracker.jpg",
+			featured: true,
+			repoUrl: "https://github.com/mingull/mcu-tracker",
+			liveUrl: "https://mcu.mingull.nl",
+			year: 2026,
+			publishedAt: new Date("2026-03-01T12:00:00Z"),
 		},
 	]);
 }
@@ -127,7 +144,7 @@ async function seedContent(db: DBLike, content: typeof schema.content) {
 async function seedContentTranslations(db: DBLike, contentTranslations: typeof schema.contentTranslations) {
 	await db.insert(contentTranslations).values([
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			contentId: CONTENT_IDS.postDrizzle,
 			locale: "en",
 			slug: "drizzle-zod-date-handling",
@@ -138,7 +155,7 @@ async function seedContentTranslations(db: DBLike, contentTranslations: typeof s
 			seoDescription: "Practical guide for handling timestamp fields with Drizzle and Zod.",
 		},
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			contentId: CONTENT_IDS.postDrizzle,
 			locale: "nl",
 			slug: "drizzle-zod-datumverwerking",
@@ -149,7 +166,7 @@ async function seedContentTranslations(db: DBLike, contentTranslations: typeof s
 			seoDescription: "Praktische gids voor timestampvelden met Drizzle en Zod.",
 		},
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			contentId: CONTENT_IDS.postServerActions,
 			locale: "en",
 			slug: "nextjs-server-actions-patterns",
@@ -160,7 +177,7 @@ async function seedContentTranslations(db: DBLike, contentTranslations: typeof s
 			seoDescription: "Real-world Server Actions patterns for reliable Next.js apps.",
 		},
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			contentId: CONTENT_IDS.postServerActions,
 			locale: "nl",
 			slug: "nextjs-server-actions-patronen",
@@ -171,7 +188,7 @@ async function seedContentTranslations(db: DBLike, contentTranslations: typeof s
 			seoDescription: "Praktische Server Actions patronen voor betrouwbare Next.js apps.",
 		},
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			contentId: CONTENT_IDS.projectPortfolio,
 			locale: "en",
 			slug: "mingull-portfolio-platform",
@@ -183,13 +200,14 @@ This project combines Next.js, Drizzle, and a monorepo contract package to keep 
 
 ## Contracts-First Example
 
-\`\`\`typescript packages/contracts/posts.ts
+\`\`\`typescript packages/contracts/posts.ts highlight="11"
 export const PostContract = z.object({
 	id: z.string().uuid(),
 	title: z.string(),
 	slug: z.string(),
 	content: z.string(),
-	publishedAt: z.date(),
+-	isPublished: z.boolean(),
++	publishedAt: z.date(),
 	tags: z.array(z.string()),
 });
 
@@ -206,7 +224,7 @@ why this is useful:
 			seoDescription: "Case study of a multilingual portfolio architecture.",
 		},
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			contentId: CONTENT_IDS.projectPortfolio,
 			locale: "nl",
 			slug: "mingull-portfolio-platform",
@@ -218,13 +236,14 @@ Dit project combineert Next.js, Drizzle en een monorepo met contracten om API- e
 
 ## Contracts-First Voorbeeld
 
-\`\`\`typescript packages/contracts/posts.ts
+\`\`\`typescript packages/contracts/posts.ts highlight="11"
 export const PostContract = z.object({
 	id: z.string().uuid(),
 	title: z.string(),
 	slug: z.string(),
 	content: z.string(),
-	publishedAt: z.date(),
+-	isPublished: z.boolean(),
++	publishedAt: z.date(),
 	tags: z.array(z.string()),
 });
 
@@ -239,6 +258,32 @@ waarom dit nuttig is:
 - **Schaalbaarheid**: Naarmate het project groeit, voorkomt het onderhouden van een enkele bron van waarheid voor datacontracten drift en inconsistenties.`,
 			seoTitle: "Mingull Portfolio Project",
 			seoDescription: "Case study van een meertalige portfolio architectuur.",
+		},
+		{
+			id: uuid(),
+			contentId: CONTENT_IDS.projectMCUTracker,
+			locale: "en",
+			slug: "mcu-tracker",
+			title: "MCU Tracker",
+			summary: "A project to track MCU releases.",
+			body: `## Project Overview
+
+This project helps track MCU releases and related information.`,
+			seoTitle: "MCU Tracker Project",
+			seoDescription: "Case study of the MCU Tracker project.",
+		},
+		{
+			id: uuid(),
+			contentId: CONTENT_IDS.projectMCUTracker,
+			locale: "nl",
+			slug: "mcu-tracker",
+			title: "MCU Tracker",
+			summary: "Een project om MCU-releases bij te houden.",
+			body: `## Projectoverzicht
+
+Dit project helpt bij het bijhouden van MCU-releases en gerelateerde informatie.`,
+			seoTitle: "MCU Tracker Project",
+			seoDescription: "Case study van het MCU Tracker project.",
 		},
 	]);
 }
@@ -276,13 +321,33 @@ async function seedSkills(db: DBLike, skills: typeof schema.skills) {
 			createdAt: new Date("2021-02-01T00:00:00Z"),
 			updatedAt: new Date(),
 		},
+		{
+			id: SKILL_IDS.nodejs,
+			defaultLocale: "en",
+			version: "20.x",
+			icon: "nodejs",
+			experienceValue: 7,
+			experienceYears: new Date("2018-01-01T00:00:00Z"),
+			createdAt: new Date("2019-01-01T00:00:00Z"),
+			updatedAt: new Date(),
+		},
+		{
+			id: SKILL_IDS.drizzle,
+			defaultLocale: "en",
+			version: "1.x",
+			icon: "drizzle",
+			experienceValue: 6,
+			experienceYears: new Date("2021-01-01T00:00:00Z"),
+			createdAt: new Date("2021-06-01T00:00:00Z"),
+			updatedAt: new Date(),
+		},
 	]);
 }
 
 async function seedSkillTranslations(db: DBLike, skillTranslations: typeof schema.skillTranslations) {
 	await db.insert(skillTranslations).values([
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			skillId: SKILL_IDS.typescript,
 			locale: "en",
 			name: "TypeScript",
@@ -292,7 +357,7 @@ async function seedSkillTranslations(db: DBLike, skillTranslations: typeof schem
 			ctaLink: "/en/projects?tag=typescript",
 		},
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			skillId: SKILL_IDS.typescript,
 			locale: "nl",
 			name: "TypeScript",
@@ -302,7 +367,7 @@ async function seedSkillTranslations(db: DBLike, skillTranslations: typeof schem
 			ctaLink: "/nl/projects?tag=typescript",
 		},
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			skillId: SKILL_IDS.nextjs,
 			locale: "en",
 			name: "Next.js",
@@ -312,7 +377,7 @@ async function seedSkillTranslations(db: DBLike, skillTranslations: typeof schem
 			ctaLink: "/en/projects?tag=nextjs",
 		},
 		{
-			id: crypto.randomUUID(),
+			id: uuid(),
 			skillId: SKILL_IDS.nextjs,
 			locale: "nl",
 			name: "Next.js",
@@ -320,6 +385,46 @@ async function seedSkillTranslations(db: DBLike, skillTranslations: typeof schem
 			content: "Meertalige websites gebouwd met server components, server actions en SEO-gerichte rendering.",
 			ctaText: "Bekijk Next.js Werk",
 			ctaLink: "/nl/projects?tag=nextjs",
+		},
+		{
+			id: uuid(),
+			skillId: SKILL_IDS.nodejs,
+			locale: "en",
+			name: "Node.js",
+			summary: "JavaScript runtime for building scalable backend applications.",
+			content: "Used for server-side development and API creation in various projects.",
+			ctaText: "Explore Node.js Work",
+			ctaLink: "/en/projects?tag=nodejs",
+		},
+		{
+			id: uuid(),
+			skillId: SKILL_IDS.nodejs,
+			locale: "nl",
+			name: "Node.js",
+			summary: "JavaScript-runtime voor het bouwen van schaalbare backendapplicaties.",
+			content: "Gebruikt voor server-side ontwikkeling en API-creatie in verschillende projecten.",
+			ctaText: "Bekijk Node.js Werk",
+			ctaLink: "/nl/projects?tag=nodejs",
+		},
+		{
+			id: uuid(),
+			skillId: SKILL_IDS.drizzle,
+			locale: "en",
+			name: "Drizzle",
+			summary: "Type-safe ORM for SQL databases in TypeScript.",
+			content: "Used for building and managing database schemas with type safety.",
+			ctaText: "Explore Drizzle Work",
+			ctaLink: "/en/projects?tag=drizzle",
+		},
+		{
+			id: uuid(),
+			skillId: SKILL_IDS.drizzle,
+			locale: "nl",
+			name: "Drizzle",
+			summary: "Type-safe ORM voor SQL-databases in TypeScript.",
+			content: "Gebruikt voor het bouwen en beheren van databaseschema's met typeveiligheid.",
+			ctaText: "Bekijk Drizzle Werk",
+			ctaLink: "/nl/projects?tag=drizzle",
 		},
 	]);
 }

@@ -156,11 +156,11 @@
 	}
 }
 @layer utilities {
-	.prose pre {
+	.prose pre:not([data-slot="code-block-content"]) {
 		@apply bg-muted overflow-x-auto px-5 py-2 text-base;
 	}
 
-	.prose pre code {
+	.prose pre:not([data-slot="code-block-content"]) code {
 		@apply block p-0 text-[0.9rem] leading-6;
 		counter-reset: sh-line-number;
 	}

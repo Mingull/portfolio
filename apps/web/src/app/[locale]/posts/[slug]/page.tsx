@@ -11,6 +11,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Balancer from "react-wrap-balancer";
+import PostsLoading from "./_loading";
 
 // export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale: string }> }) {
 // const { locale } = await params;
@@ -21,7 +22,15 @@ import Balancer from "react-wrap-balancer";
 // };
 // }
 
-export default async function Post({ params }: PageProps<"/[locale]/posts/[slug]">) {
+export default function Post({ params }: PageProps<"/[locale]/posts/[slug]">) {
+	return (
+		<Suspense fallback={<PostsLoading />}>
+			<PostContent params={params} />
+		</Suspense>
+	);
+}
+
+async function PostContent({ params }: Pick<PageProps<"/[locale]/posts/[slug]">, "params">) {
 	const { slug, locale } = await params;
 	const post = await getPostBySlug(locale as Locale, slug);
 

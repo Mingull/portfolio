@@ -15,12 +15,18 @@ declare const messages: {
 			"recent": "Recent Projects",
 			"back": "Back to projects",
 			"view-all": "View all projects",
+			"live-link": "Live site",
+			"repo-link": "Source code",
 			"no-recent-projects": "No recent projects to display"
 		},
 		"skills": {
 			"title": "Skills",
 			"version": "<strong>Version:</strong> {version}",
 			"experience": "<strong>Experience:</strong> {years, plural, =1 {# Year} other {# Years}} {months, plural, =0 {0 Months} =1 {# Month} other {# Months}}"
+		},
+		"experience": {
+			"title": "Experience",
+			"subtitle": "My professional journey and key milestones"
 		},
 		"about": {
 			"title": "About Me",

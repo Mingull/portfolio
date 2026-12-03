@@ -13,11 +13,9 @@ export default async function ProjectsPage() {
 			<div className="container max-w-3xl xl:max-w-5xl">
 				<h1 className="title mb-12">Projects</h1>
 
-				{
-					isEmpty ?
-						<p className="text-muted-foreground">No projects found.</p>
-					:	<Projects projects={projects} />
-				}
+				{isEmpty ?
+					<p className="text-muted-foreground">No projects found.</p>
+				:	<Projects projects={projects} />}
 			</div>
 		</section>
 	);

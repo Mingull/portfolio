@@ -1,20 +1,18 @@
-// export async function generateStaticParams() {
-// 	const projects = await getProjects();
-// 	const slugs = projects.map((project) => ({ slug: project.slug }));
-// 	return slugs.flatMap((slug) => routing.locales.map((locale) => ({ ...slug, locale })));
-// }
-
 import MDXContent from "@/components/mdx-content";
-import { Link } from "@/i18n/navigation";
 import { getProjectBySlug } from "@/features/projects/actions/get-project-by-slug";
+import { Link } from "@/i18n/navigation";
 import { formatDate } from "@/lib/utils.server";
+import { GitHubIcon } from "@mingull/icons";
 import { Button } from "@mingull/ui/c/button";
+import { Separator } from "@mingull/ui/c/separator";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@mingull/ui/c/tooltip";
 import { Typography } from "@mingull/ui/c/typography";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
+import { Locale } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Balancer from "react-wrap-balancer";
-import { Locale } from "next-intl";
 
 export default async function Project({ params }: { params: Promise<{ slug: string; locale: Locale }> }) {
 	const { slug, locale } = await params;
@@ -22,61 +20,89 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
 
 	if (!project) notFound();
 
-	const { title, image, author, publishedAt, body } = project;
+	const { title, image, author, publishedAt, body, liveUrl, repoUrl } = project;
+	const t = await getTranslations({ locale, namespace: "nav.projects" });
 
 	const isScheduled = !publishedAt || new Date(publishedAt).getTime() > new Date().getTime();
 
 	if (isScheduled) {
 		return (
-			<section className="container max-w-3xl px-4 pt-24 pb-16 md:px-6 md:pt-32 md:pb-24">
-				<BackLink />
+			<section className="container max-w-3xl px-4 py-24 md:px-6">
+				<BackLink label={t("back")} />
 				<div className="mt-8 space-y-4">
 					<Typography.H1>
 						<Balancer>{publishedAt && isScheduled ? "This project is scheduled for publication." : "This project has not been published."}</Balancer>
 					</Typography.H1>
-					<Typography.Lead>{publishedAt && isScheduled ? `${author} / ${formatDate(publishedAt)}` : "Please check back later."}</Typography.Lead>
+					<Typography.Lead>{publishedAt && isScheduled ? `${author} / ${await formatDate(publishedAt)}` : "Please check back later."}</Typography.Lead>
 				</div>
 			</section>
 		);
 	}
-	return (
-		<section className="py-24">
-			<div className="container max-w-3xl xl:max-w-4xl">
-				<Link href="/projects" className="text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-2 text-sm font-light transition-colors">
-					<ArrowLeftIcon className="size-5" />
-					<span>Back to projects</span>
-				</Link>
 
-				{image ?
-					<div className="relative mb-6 h-96 w-full overflow-hidden rounded-lg">
-						<Image src={image} alt={title || ""} className="object-cover" fill />
+	return (
+		<section className="py-16 md:py-24">
+			<div className="container max-w-3xl px-4 md:px-6 xl:max-w-4xl">
+				<BackLink label={t("back")} />
+
+				{image && (
+					<div className="border-border relative mt-8 mb-8 h-96 w-full overflow-hidden rounded-lg border">
+						<Image src={image} alt={title || ""} className="object-cover" fill priority />
 					</div>
-				:	null}
-				<header>
-					<h1 className="title">{title}</h1>
-					<p className="text-muted-foreground mt-3 text-xs">
-						{author} / {formatDate(publishedAt ?? "")}
+				)}
+
+				<header className="flex flex-col gap-2">
+					<div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+						<Typography.H1>
+							<Balancer>{title}</Balancer>
+						</Typography.H1>
+						{(liveUrl || repoUrl) && (
+							<div className="flex shrink-0 items-center gap-2">
+								{liveUrl && (
+									<Button asChild>
+										<a href={liveUrl} target="_blank" rel="noopener noreferrer">
+											{t("live-link")} <ArrowUpRightIcon data-icon="inline-end" />
+										</a>
+									</Button>
+								)}
+								{repoUrl && (
+									<TooltipProvider>
+										<Tooltip>
+											<TooltipTrigger asChild>
+												<Button asChild variant="outline" size="icon">
+													<a href={repoUrl} target="_blank" rel="noopener noreferrer" aria-label={t("repo-link")}>
+														<GitHubIcon className="text-foreground" />
+													</a>
+												</Button>
+											</TooltipTrigger>
+											<TooltipContent>{t("repo-link")}</TooltipContent>
+										</Tooltip>
+									</TooltipProvider>
+								)}
+							</div>
+						)}
+					</div>
+					<p className="text-muted-foreground text-sm">
+						{author} / <time dateTime={new Date(publishedAt).toISOString()}>{await formatDate(publishedAt)}</time>
 					</p>
 				</header>
 
-				<main className="prose dark:prose-invert mt-16">
+				<Separator className="mt-3 mb-9 md:mt-6 md:mb-12" />
+
+				<main className="prose dark:prose-invert max-w-none">
 					<MDXContent source={body} />
 				</main>
-
-				{/* <footer className="mt-16">
-					<NewsletterForm />
-				</footer> */}
 			</div>
 		</section>
 	);
 }
-function BackLink() {
+
+function BackLink({ label }: { label: string }) {
 	return (
-		<Link href="/projects" passHref>
-			<Button variant="ghost" size="sm" className="mb-6">
-				<ArrowLeftIcon className="mr-2 size-4" />
-				Back to projects
-			</Button>
-		</Link>
+		<Button asChild variant="ghost" size="sm" className="mb-4">
+			<Link href="/projects">
+				<ArrowLeftIcon data-icon="inline-start" />
+				{label}
+			</Link>
+		</Button>
 	);
 }

@@ -11,9 +11,9 @@ export async function RecentPosts() {
 	const isEmpty = posts.length === 0;
 
 	return (
-		<section className="pb-24" id="posts">
-			<div className="mb-10 flex items-center justify-between">
-				<h2 className="title text-center text-3xl font-bold sm:text-4xl md:text-start">{t("recent")}</h2>
+		<section id="posts">
+			<div className="mb-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+				<h2 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">{t("recent")}</h2>
 				<div className="text-center">
 					<Link
 						href="/posts"

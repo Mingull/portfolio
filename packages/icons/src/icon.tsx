@@ -5,6 +5,7 @@ export type IconProps = {
 	size?: number | string;
 	strokeWidth?: number;
 	color?: string;
+	viewBox?: string;
 	style?: React.CSSProperties;
 };
 
@@ -14,7 +15,7 @@ export type IconNode = [elementName: ElementName, props: React.SVGProps<SVGEleme
 export type Icon = (props: IconProps) => React.ReactNode;
 
 export const createIcon = (name: string, node: IconNode, defaultProps?: IconProps): Icon => {
-	return ({ size, color, className, style, ...rest }: IconProps) => {
+	return ({ size, color, viewBox, className, style, ...rest }: IconProps) => {
 		const hasColorClass = className?.match(/\b(text|bg)-\S+/);
 
 		const combinedStyle: React.CSSProperties = {
@@ -26,7 +27,7 @@ export const createIcon = (name: string, node: IconNode, defaultProps?: IconProp
 			<svg
 				role="img"
 				xmlns="http://www.w3.org/2000/svg"
-				viewBox="0 0 24 24"
+				viewBox={viewBox ?? defaultProps?.viewBox ?? "0 0 24 24"}
 				width={size ?? defaultProps?.size ?? 24}
 				height={size ?? defaultProps?.size ?? 24}
 				fill="currentColor"
