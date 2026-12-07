@@ -42,6 +42,7 @@ export const createProjectService = (projectRepo: ProjectRepository) => ({
 			tags: row.tags.map((tag) => tag.tag),
 			image: row.image ? `${env.BASE_API_URL}${row.image}` : null,
 			...translation,
+			id: row.id,
 		});
 	},
 });
