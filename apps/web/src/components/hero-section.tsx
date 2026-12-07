@@ -31,7 +31,7 @@ export function Hero() {
 			whileInView="show"
 			viewport={{ once: true, amount: 0.1 }}
 			className="grid w-full grid-cols-1 gap-6 pt-28 text-center sm:pt-32 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-x-12 md:pt-36 md:text-left"
-			aria-label="Hero sectie Niels Plug"
+			aria-label={t("regionLabel")}
 		>
 			<m.div variants={fadeInItem} className="min-w-0 md:col-start-1 md:row-start-1">
 				<h1 className="font-serif text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
@@ -47,7 +47,7 @@ export function Hero() {
 				<div className="border-primary relative mx-auto size-48 overflow-hidden rounded-2xl border shadow-lg sm:size-52 md:size-56 lg:size-64">
 					<Image
 						src={authorImage}
-						alt="Portretfoto van Niels Plug"
+						alt={t("portraitAlt")}
 						fill
 						sizes="(max-width: 639px) 192px, (max-width: 767px) 208px, (max-width: 1023px) 224px, 256px"
 						className="object-cover object-[center_35%] grayscale transition-all duration-500 hover:grayscale-0 md:object-center"

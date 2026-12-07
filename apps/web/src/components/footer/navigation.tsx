@@ -24,10 +24,10 @@ export const useNavigation = (): Navigation => {
 						label: t("nav.posts.title"),
 						href: "/posts",
 					},
-					{
-						label: t("nav.about.title"),
-						href: "/about",
-					},
+					// {
+					// 	label: t("nav.about.title"),
+					// 	href: "/about",
+					// },
 				],
 			},
 			{

@@ -1,7 +1,10 @@
 import { Link } from "@/i18n/navigation";
 import { ArrowLeftIcon } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
-export default function NotFound() {
+export default async function NotFound() {
+	const t = await getTranslations("common");
+
 	return (
 		<section className="py-24">
 			<div className="min-h-full px-4 sm:px-6 sm:py-24 md:grid md:place-items-center lg:px-8">
@@ -10,13 +13,13 @@ export default function NotFound() {
 						<p className="text-muted-foreground text-4xl font-bold tracking-tight sm:text-5xl">404</p>
 						<div className="sm:ml-6">
 							<div className="sm:border-l sm:border-gray-200 sm:pl-6">
-								<h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Page not found</h1>
-								<p className="text-muted-foreground mt-1 text-base">Please check the URL in the address bar and try again.</p>
+								<h1 className="text-3xl font-bold tracking-tight sm:text-5xl">{t("pageNotFound")}</h1>
+								<p className="text-muted-foreground mt-1 text-base">{t("checkUrl")}</p>
 							</div>
 							<div className="mt-10 flex space-x-3 sm:border-l sm:border-transparent sm:pl-6">
 								<Link href="/" className="text-muted-foreground hover:text-foreground inline-flex items-center gap-3 transition-colors">
 									<ArrowLeftIcon className="h-5 w-5" />
-									<span>Go back home</span>
+									<span>{t("goBackHome")}</span>
 								</Link>
 							</div>
 						</div>

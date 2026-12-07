@@ -6,7 +6,8 @@ import { routing } from "@/i18n/routing";
 import "@mingull/ui/globals.css";
 import { cn } from "@mingull/ui/lib/utils";
 import type { Metadata } from "next";
-import { hasLocale } from "next-intl";
+import { hasLocale, type Locale } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Leckerli_One, Merriweather, Poppins, Roboto_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import React, { Suspense } from "react";
@@ -25,10 +26,13 @@ export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
 
-export const generateMetadata = async (): Promise<Metadata> => {
+export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
+	const { locale } = await params;
+	const t = await getTranslations({ locale: locale as Locale, namespace: "metadata" });
+
 	return {
-		title: { template: "%s - Mingull", default: "Niels Plug - Mingull" },
-		description: "Personal website of Niels Plug",
+		title: { template: "%s - Mingull", default: t("title") },
+		description: t("description"),
 	};
 };
 

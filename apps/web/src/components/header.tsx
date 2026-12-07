@@ -15,9 +15,10 @@ import { ThemeToggle } from "./theme-toggle";
 
 export default function Header() {
 	const t = useTranslations("nav");
+	const commonT = useTranslations("common");
 	return (
 		<header className="border-border bg-background/70 fixed top-0 z-50 w-full border-b backdrop-blur-md md:inset-x-0">
-			<nav aria-label="Main navigation" className="flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
+			<nav aria-label={commonT("mainNavigation")} className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
 				<div className="flex items-center justify-between sm:justify-start sm:gap-8">
 					<Link
 						href="/"
@@ -43,7 +44,7 @@ export default function Header() {
 					<Suspense>
 						<LanguageSelector />
 					</Suspense>
-					<Button variant="ghost" size="sm" asChild aria-label="View GitHub profile">
+					<Button variant="ghost" size="sm" asChild aria-label={commonT("githubProfile")}>
 						<NextLink href="https://github.com/mingull" target="_blank" rel="noopener noreferrer">
 							<GitHubIcon className="text-foreground size-4" />
 						</NextLink>
@@ -62,7 +63,7 @@ function HeaderLink({ href, ...rest }: ComponentProps<typeof Link>) {
 
 	return (
 		<li>
-			<Button variant="ghost" asChild aria-label={`Navigate to ${href}`}>
+			<Button variant="ghost" asChild>
 				<Link
 					href={href}
 					aria-current={isActive ? "page" : undefined}
@@ -78,14 +79,17 @@ function HeaderLink({ href, ...rest }: ComponentProps<typeof Link>) {
 }
 
 function MobileMenu() {
+	const t = useTranslations("nav");
+	const commonT = useTranslations("common");
+
 	return (
 		<Sheet modal>
 			<SheetTrigger asChild>
-				<Button variant="ghost" size="icon" className="sm:hidden" aria-label="Open menu">
+				<Button variant="ghost" size="icon" className="sm:hidden" aria-label={commonT("openMenu")}>
 					<MenuIcon className="h-[1.2rem] w-[1.2rem]" />
 				</Button>
 			</SheetTrigger>
-			<SheetContent side="right">
+			<SheetContent side="right" closeLabel={commonT("close")}>
 				<SheetHeader className="border-b pb-2">
 					<SheetTitle className="flex flex-row items-center justify-start gap-1 font-serif text-lg font-semibold tracking-tight">
 						<MingullIcon className="h-10 w-10" />
@@ -93,17 +97,17 @@ function MobileMenu() {
 					</SheetTitle>
 				</SheetHeader>
 
-				<nav className="space-y-6">
+				<nav aria-label={commonT("mainNavigation")} className="space-y-6">
 					<ul className="space-y-2 text-sm font-medium">
-						<HeaderLink href="/posts">Posts</HeaderLink>
-						<HeaderLink href="/projects">Projects</HeaderLink>
+						<HeaderLink href="/posts">{t("posts.title")}</HeaderLink>
+						<HeaderLink href="/projects">{t("projects.title")}</HeaderLink>
 					</ul>
 
 					<hr className="border-border" />
 
 					<div className="flex items-center justify-evenly">
 						<LanguageSelector size="default" />
-						<Button size="default" variant="ghost" asChild aria-label="View GitHub profile">
+						<Button size="default" variant="ghost" asChild aria-label={commonT("githubProfile")}>
 							<NextLink href="https://github.com/mingull" target="_blank" rel="noopener noreferrer" className="text-foreground flex items-center text-sm">
 								<GitHubIcon className="text-foreground size-6" />
 							</NextLink>

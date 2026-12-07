@@ -8,7 +8,13 @@ declare const messages: {
 			"recent": "Recent Posts",
 			"back": "Back to posts",
 			"view-all": "View all posts",
-			"no-recent-posts": "No recent posts to display"
+			"no-recent-posts": "No recent posts to display",
+			"search": "Search posts...",
+			"reset": "Reset",
+			"no-results": "No posts found.",
+			"scheduled": "This post is scheduled for publication.",
+			"not-published": "This post has not been published.",
+			"check-back": "Please check back later."
 		},
 		"projects": {
 			"title": "Projects",
@@ -17,7 +23,13 @@ declare const messages: {
 			"view-all": "View all projects",
 			"live-link": "Live site",
 			"repo-link": "Source code",
-			"no-recent-projects": "No recent projects to display"
+			"no-recent-projects": "No recent projects to display",
+			"search": "Search projects...",
+			"reset": "Reset",
+			"no-results": "No projects found.",
+			"scheduled": "This project is scheduled for publication.",
+			"not-published": "This project has not been published.",
+			"check-back": "Please check back later."
 		},
 		"skills": {
 			"title": "Skills",
@@ -34,15 +46,39 @@ declare const messages: {
 			"quote": "Always curious, always in development."
 		}
 	},
+	"common": {
+		"mainNavigation": "Main navigation",
+		"githubProfile": "View GitHub profile",
+		"openMenu": "Open menu",
+		"switchLanguage": "Switch language",
+		"toggleTheme": "Toggle theme",
+		"loadingTheme": "Loading theme toggle",
+		"close": "Close",
+		"copy": "Copy",
+		"copied": "Copied",
+		"copyFailed": "Copy failed",
+		"loading": "Loading...",
+		"somethingWentWrong": "Something went wrong.",
+		"tryAgainLater": "Please try again later.",
+		"pageNotFound": "Page not found",
+		"checkUrl": "Please check the URL in the address bar and try again.",
+		"goBackHome": "Go back home"
+	},
 	"hero": {
 		"title": "Hey, I am",
 		"summary": "I am a passionate developer who not only writes code, but builds solutions. With a love for detail, design and user experience, I help bring ideas to life.",
 		"quote": "Always curious, always in development.",
 		"cta": "View my projects",
-		"student": "🎓 Student Software Development at Avans Hogeschool in Breda"
+		"student": "🎓 Student Software Development at Avans Hogeschool in Breda",
+		"regionLabel": "Introduction to Niels Plug",
+		"portraitAlt": "Portrait of Niels Plug"
 	},
 	"footer": {
 		"builtBy": "Built by"
+	},
+	"metadata": {
+		"title": "Niels Plug - Mingull",
+		"description": "Personal website of Niels Plug"
 	}
 };
 export default messages;

@@ -14,6 +14,7 @@ import { calculateYearsOfExperience } from "../utils";
 export function Skill(skill: z.infer<typeof skillContract>) {
 	const { ActiveIcon } = useAsyncIcon(skill.skill.icon);
 	const t = useTranslations("nav.skills");
+	const commonT = useTranslations("common");
 	const iconClassName = cn(skill.skill.icon?.toLowerCase().startsWith("nextjs") && "text-foreground");
 
 	return (
@@ -33,7 +34,7 @@ export function Skill(skill: z.infer<typeof skillContract>) {
 						</Button>
 					</DialogTrigger>
 				</Card>
-				<DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
+				<DialogContent closeLabel={commonT("close")} className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
 					<DialogHeader>
 						{ActiveIcon && <ActiveIcon aria-hidden="true" className={cn("mb-2 size-16", iconClassName)} />}
 						<DialogTitle>{skill.translation.name}</DialogTitle>

@@ -8,7 +8,13 @@ declare const messages: {
 			"recent": "Recente Berichten",
 			"back": "Terug naar berichten",
 			"view-all": "Bekijk alle berichten",
-			"no-recent-posts": "Geen recente berichten om weer te geven"
+			"no-recent-posts": "Geen recente berichten om weer te geven",
+			"search": "Berichten zoeken...",
+			"reset": "Wissen",
+			"no-results": "Geen berichten gevonden.",
+			"scheduled": "Dit bericht staat gepland voor publicatie.",
+			"not-published": "Dit bericht is niet gepubliceerd.",
+			"check-back": "Kom later terug."
 		},
 		"projects": {
 			"title": "Projecten",
@@ -17,7 +23,13 @@ declare const messages: {
 			"view-all": "Bekijk alle projecten",
 			"live-link": "Live website",
 			"repo-link": "Broncode",
-			"no-recent-projects": "Geen recente projecten om weer te geven"
+			"no-recent-projects": "Geen recente projecten om weer te geven",
+			"search": "Projecten zoeken...",
+			"reset": "Wissen",
+			"no-results": "Geen projecten gevonden.",
+			"scheduled": "Dit project staat gepland voor publicatie.",
+			"not-published": "Dit project is niet gepubliceerd.",
+			"check-back": "Kom later terug."
 		},
 		"skills": {
 			"title": "Vaardigheden",
@@ -34,15 +46,39 @@ declare const messages: {
 			"quote": "Altijd nieuwsgierig, altijd in ontwikkeling."
 		}
 	},
+	"common": {
+		"mainNavigation": "Hoofdnavigatie",
+		"githubProfile": "GitHub-profiel bekijken",
+		"openMenu": "Menu openen",
+		"switchLanguage": "Taal wijzigen",
+		"toggleTheme": "Thema wisselen",
+		"loadingTheme": "Themaknop laden",
+		"close": "Sluiten",
+		"copy": "Kopiëren",
+		"copied": "Gekopieerd",
+		"copyFailed": "Kopiëren mislukt",
+		"loading": "Laden...",
+		"somethingWentWrong": "Er is iets misgegaan.",
+		"tryAgainLater": "Probeer het later opnieuw.",
+		"pageNotFound": "Pagina niet gevonden",
+		"checkUrl": "Controleer het adres in de adresbalk en probeer het opnieuw.",
+		"goBackHome": "Terug naar home"
+	},
 	"hero": {
 		"title": "Hey, ik ben",
 		"summary": "Ik ben een gepassioneerde developer die niet alleen code schrijft, maar oplossingen bouwt. Met een liefde voor detail, design én gebruikservaring help ik ideeën tot leven brengen.",
 		"quote": "Altijd nieuwsgierig, altijd in ontwikkeling.",
 		"cta": "Bekijk mijn projecten",
-		"student": "🎓 Student Software Development aan Avans Hogeschool te Breda"
+		"student": "🎓 Student Software Development aan Avans Hogeschool te Breda",
+		"regionLabel": "Introductie van Niels Plug",
+		"portraitAlt": "Portretfoto van Niels Plug"
 	},
 	"footer": {
 		"builtBy": "Gebouwd door"
+	},
+	"metadata": {
+		"title": "Niels Plug - Mingull",
+		"description": "Persoonlijke website van Niels Plug"
 	}
 };
 export default messages;

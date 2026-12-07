@@ -70,7 +70,22 @@ function CodeBlockActions({ className, ...props }: React.ComponentProps<"div">) 
 	);
 }
 
-function CodeBlockCopyButton({ value, variant = "ghost", size = "icon-xs", className, onClick, ...props }: React.ComponentProps<typeof Button> & { value: string }) {
+function CodeBlockCopyButton({
+	value,
+	variant = "ghost",
+	size = "icon-xs",
+	className,
+	onClick,
+	copyLabel = "Copy",
+	copiedLabel = "Copied",
+	copyFailedLabel = "Copy failed",
+	...props
+}: React.ComponentProps<typeof Button> & {
+	value: string;
+	copyLabel?: string;
+	copiedLabel?: string;
+	copyFailedLabel?: string;
+}) {
 	const [copied, setCopied] = React.useState(false);
 	const [copyError, setCopyError] = React.useState(false);
 
@@ -91,10 +106,10 @@ function CodeBlockCopyButton({ value, variant = "ghost", size = "icon-xs", class
 				variant={variant}
 				size={size}
 				aria-label={
-					copied ? "Copied"
+					copied ? copiedLabel
 					: copyError ?
-						"Copy failed"
-					:	"Copy"
+						copyFailedLabel
+					:	copyLabel
 				}
 				className={cn(className)}
 				onClick={async (event) => {
@@ -117,9 +132,9 @@ function CodeBlockCopyButton({ value, variant = "ghost", size = "icon-xs", class
 			</Button>
 			<span aria-live="polite" className={cn("text-destructive text-xs", !copyError && "sr-only")}>
 				{copyError ?
-					"Copy failed"
+					copyFailedLabel
 				: copied ?
-					"Copied"
+					copiedLabel
 				:	""}
 			</span>
 		</>

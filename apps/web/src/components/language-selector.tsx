@@ -2,13 +2,14 @@
 
 import { Link, usePathname } from "@/i18n/navigation";
 import { Button } from "@mingull/ui/components/button";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname as useNextPathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import ReactCountryFlag from "react-country-flag";
 
 export function LanguageSelector({ size }: { size?: "default" | "sm" }) {
 	const locale = useLocale();
+	const t = useTranslations("common");
 	const pathname = usePathname();
 	const nextPathname = useNextPathname();
 	const searchParams = useSearchParams();
@@ -39,7 +40,7 @@ export function LanguageSelector({ size }: { size?: "default" | "sm" }) {
 	const href = params ? { pathname: pathname as ExtractDynamicPath<typeof pathname>, params, query } : { pathname: pathname as ExtractStaticPath<typeof pathname>, query };
 
 	return (
-		<Button size={size ?? "sm"} variant="ghost" aria-label="Switch language">
+		<Button size={size ?? "sm"} variant="ghost" aria-label={t("switchLanguage")}>
 			<Link href={href} locale={locale === "en" ? "nl" : "en"}>
 				<ReactCountryFlag
 					countryCode={locale === "en" ? "GB" : "NL"}

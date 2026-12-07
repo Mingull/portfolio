@@ -4,6 +4,7 @@ import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, Cod
 import { highlightCode } from "@mingull/ui/lib/highlighter";
 import { cn } from "@mingull/ui/lib/utils";
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import React, { JSX } from "react";
 import rehypeSlug from "rehype-slug";
@@ -37,6 +38,7 @@ const Pre = async ({
 	}
 
 	const code = codeElement.props.children.replace(/\r?\n$/, "");
+	const t = await getTranslations("common");
 	const language = codeElement.props.className?.match(/(?:^|\s)language-([^\s]+)/)?.[1];
 	const displayFilename = filename ?? codeElement.props["data-filename"];
 	const sourceLines = code.split("\n");
@@ -47,7 +49,7 @@ const Pre = async ({
 
 	const actions = (
 		<CodeBlockActions>
-			<CodeBlockCopyButton value={code} />
+			<CodeBlockCopyButton value={code} copyLabel={t("copy")} copiedLabel={t("copied")} copyFailedLabel={t("copyFailed")} />
 		</CodeBlockActions>
 	);
 

@@ -31,9 +31,9 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
 				<BackLink label={t("back")} />
 				<div className="mt-8 space-y-4">
 					<Typography.H1>
-						<Balancer>{publishedAt && isScheduled ? "This project is scheduled for publication." : "This project has not been published."}</Balancer>
+						<Balancer>{publishedAt && isScheduled ? t("scheduled") : t("not-published")}</Balancer>
 					</Typography.H1>
-					<Typography.Lead>{publishedAt && isScheduled ? `${author} / ${await formatDate(publishedAt)}` : "Please check back later."}</Typography.Lead>
+					<Typography.Lead>{publishedAt && isScheduled ? `${author} / ${await formatDate(publishedAt)}` : t("check-back")}</Typography.Lead>
 				</div>
 			</section>
 		);
@@ -45,8 +45,8 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
 				<BackLink label={t("back")} />
 
 				{image && (
-					<div className="border-border relative mt-8 mb-8 h-96 w-full overflow-hidden rounded-lg border">
-						<Image src={image} alt={title || ""} className="object-cover" fill priority />
+					<div className="border-border relative mt-8 mb-8 aspect-video w-full overflow-hidden rounded-lg border">
+						<Image src={image} alt={title || ""} className="object-cover" fill sizes="(max-width: 768px) 100vw, 896px" priority />
 					</div>
 				)}
 

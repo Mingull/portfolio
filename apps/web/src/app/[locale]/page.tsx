@@ -16,9 +16,9 @@ export default async function Home() {
 				<Skills />
 			</Suspense>
 
-			<Suspense fallback={<div>Loading experience...</div>}>
+			{/* <Suspense fallback={<div>Loading experience...</div>}>
 				<ExperienceTimeline />
-			</Suspense>
+			</Suspense> */}
 
 			<Suspense fallback={<ProjectsSkeleton />}>
 				<RecentProjects />
