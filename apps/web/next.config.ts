@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
 			new URL(process.env.BASE_API_URL ? `${process.env.BASE_API_URL}/**` : "http://localhost:3001/**"), // Allow all images from the API URL
 		],
 	},
+	allowedDevOrigins: ["192.168.178.33"],
 	reactStrictMode: true,
 };
 

@@ -38,8 +38,11 @@ export const createProjectService = (projectRepo: ProjectRepository) => ({
 		if (!translation) return null;
 
 		return projectContract.parseAsync({
-			project: { ...row, tags: row.tags.map((tag) => tag.tag), image: row.image ? `${env.BASE_API_URL}${row.image}` : null },
-			translation,
+			...row,
+			tags: row.tags.map((tag) => tag.tag),
+			image: row.image ? `${env.BASE_API_URL}${row.image}` : null,
+			...translation,
+			id: row.id,
 		});
 	},
 });

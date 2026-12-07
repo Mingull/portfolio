@@ -16,6 +16,22 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## MDX code blocks
+
+Code fences support a filename and highlighted lines using metadata. Line numbers are one-based; use commas for individual lines and hyphens for inclusive ranges:
+
+````md
+```ts filename="example.ts" highlight="2,4-5"
+const first = 1;
+const second = 2;
+const third = 3;
+const fourth = 4;
+const fifth = 5;
+```
+````
+
+Lines starting with `+` or `-` retain their added or removed styling even when included in `highlight`. Highlight metadata does not change the copied code.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

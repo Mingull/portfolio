@@ -34,10 +34,13 @@ export const createPostRepository = (db: DBLike) => ({
 		const post = await db.query.content.findFirst({
 			columns: {
 				id: true,
+				author: true,
 				readingTime: true,
 				featured: true,
 				image: true,
 				publishedAt: true,
+				createdAt: true,
+				updatedAt: true,
 			},
 			where: {
 				translations: {

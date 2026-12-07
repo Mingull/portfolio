@@ -13,8 +13,8 @@
 	"iconLibrary": "lucide",
 	"aliases": {
 		"components": "@/components",
-		"hooks": "@/hooks",
-		"lib": "@/lib",
+		"hooks": "@mingull/ui/hooks",
+		"lib": "@mingull/ui/lib",
 		"utils": "@mingull/ui/lib/utils",
 		"ui": "@mingull/ui/components"
 	},

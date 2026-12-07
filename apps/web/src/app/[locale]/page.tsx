@@ -1,34 +1,32 @@
 import { Hero } from "@/components/hero-section";
-import { Skills } from "@/features/skills/components/skills";
+import { ExperienceTimeline } from "@/features/experience/components";
 import { RecentPosts } from "@/features/posts/components/recent-posts";
 import { PostsSkeleton } from "@/features/posts/components/skeleton";
-import { Suspense } from "react";
-import { SkillsSkeleton } from "@/features/skills/components/skeleton";
-import { ProjectsSkeleton } from "@/features/projects/components/skeleton";
 import RecentProjects from "@/features/projects/components/recent-projects";
+import { ProjectsSkeleton } from "@/features/projects/components/skeleton";
+import { SkillsSkeleton } from "@/features/skills/components/skeleton";
+import { Skills } from "@/features/skills/components/skills";
+import { Suspense } from "react";
 
 export default async function Home() {
 	return (
-		<section className="py-24">
-			{/*py-6">*/}
-			<div className="container mx-auto max-w-2xl px-8 md:max-w-5xl">
-				{/* <Intro /> */}
-				<Hero />
+		<div className="container mx-auto flex max-w-2xl flex-col gap-16 px-8 pb-16 md:max-w-5xl md:gap-20">
+			<Hero />
+			<Suspense fallback={<SkillsSkeleton />}>
+				<Skills />
+			</Suspense>
 
-				<Suspense fallback={<SkillsSkeleton />}>
-					<Skills />
-				</Suspense>
-				<Suspense fallback={<ProjectsSkeleton />}>
-					<RecentProjects />
-				</Suspense>
-				<Suspense fallback={<PostsSkeleton />}>
-					<RecentPosts />
-				</Suspense>
+			{/* <Suspense fallback={<div>Loading experience...</div>}>
+				<ExperienceTimeline />
+			</Suspense> */}
 
-				{/* <GlowingEffectDemoSecond /> */}
+			<Suspense fallback={<ProjectsSkeleton />}>
+				<RecentProjects />
+			</Suspense>
 
-				{/* <NewsletterForm /> */}
-			</div>
-		</section>
+			<Suspense fallback={<PostsSkeleton />}>
+				<RecentPosts />
+			</Suspense>
+		</div>
 	);
 }

@@ -12,7 +12,7 @@ export const createSkillRepository = (db: DBLike) => ({
 				translations: true,
 			},
 		});
-        
+
 		return rows;
 	},
 });

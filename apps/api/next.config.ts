@@ -8,6 +8,7 @@ const config = (phase: string): NextConfig => ({
 	experimental: {
 		agentUpgrade: "security",
 	},
+	allowedDevOrigins: ["192.168.178.33"],
 	turbopack:
 		phase === PHASE_DEVELOPMENT_SERVER ?
 			{

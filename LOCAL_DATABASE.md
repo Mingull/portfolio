@@ -13,13 +13,13 @@ pnpm db:studio  # Open Drizzle Studio
 
 ## Connection Details
 
-| Property | Value |
-|----------|-------|
-| **MySQL** | `localhost:3306` |
+| Property       | Value                   |
+| -------------- | ----------------------- |
+| **MySQL**      | `localhost:3306`        |
 | **phpMyAdmin** | `http://localhost:8080` |
-| **Username** | `root` |
-| **Password** | (empty) |
-| **Database** | `portfolio` |
+| **Username**   | `root`                  |
+| **Password**   | (empty)                 |
+| **Database**   | `portfolio`             |
 
 ## Environment
 

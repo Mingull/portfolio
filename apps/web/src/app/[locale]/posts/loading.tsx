@@ -1,25 +1,36 @@
+import { Card, CardContent, CardHeader } from "@mingull/ui/c/card";
 import { Skeleton } from "@mingull/ui/c/skeleton";
 
 export default function Loading() {
 	return (
-		<ul className="flex flex-col gap-8">
-			{Array.from({ length: 4 }).map((_, i) => (
-				<li key={i} className="border-border flex flex-col justify-between gap-x-4 gap-y-1 rounded border p-4 sm:flex-row">
-					<div className="flex w-full max-w-lg gap-x-4">
-						<div className="bg-muted relative h-18 min-w-28 overflow-hidden rounded">
-							<Skeleton className="absolute inset-0" />
-						</div>
-						<div className="flex flex-1 flex-col">
-							<Skeleton className="h-5 w-3/4" />
-							<Skeleton className="mt-2 h-4 w-full" />
-							<Skeleton className="mt-1 h-4 w-5/6" />
-						</div>
-					</div>
-					<div className="mt-2 shrink-0 sm:mt-0 sm:ml-4">
-						<Skeleton className="h-3.5 w-20" />
-					</div>
-				</li>
-			))}
-		</ul>
+		<section className="py-24">
+			<div className="container max-w-3xl xl:max-w-5xl">
+				<Skeleton className="mb-12 h-9 w-40" />
+				<Skeleton className="mb-12 h-9 w-full sm:w-1/2" />
+				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+					{Array.from({ length: 4 }).map((_, i) => (
+						<Card key={i} className="h-full">
+							<CardHeader className="flex flex-row items-start justify-between gap-4">
+								<div className="flex min-w-0 flex-1 flex-col gap-2">
+									<Skeleton className="h-5 w-24" />
+									<Skeleton className="h-6 w-3/4" />
+								</div>
+								<Skeleton className="size-20 shrink-0 rounded-lg" />
+							</CardHeader>
+							<CardContent className="flex flex-col gap-4">
+								<div className="flex flex-col gap-1">
+									<Skeleton className="h-4 w-full" />
+									<Skeleton className="h-4 w-5/6" />
+								</div>
+								<div className="flex gap-1">
+									<Skeleton className="h-5 w-16" />
+									<Skeleton className="h-5 w-16" />
+								</div>
+							</CardContent>
+						</Card>
+					))}
+				</div>
+			</div>
+		</section>
 	);
 }

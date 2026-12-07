@@ -1,22 +1,36 @@
+import { Card, CardContent, CardHeader } from "@mingull/ui/c/card";
 import { Skeleton } from "@mingull/ui/c/skeleton";
 
 export default function LoadingProjects() {
 	return (
-		<ul className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-			{Array.from({ length: 4 }).map((_, i) => (
-				<li key={i} className="group relative">
-					<div className="bg-muted h-72 w-full overflow-hidden sm:h-60">
-						<Skeleton className="rounded-lg object-cover object-center transition-transform duration-500 group-hover:scale-105" />
-					</div>
-
-					<div className="bg-background/70 absolute inset-px rounded-lg opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-					<div className="absolute inset-x-0 bottom-0 translate-y-2 px-6 py-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-						<Skeleton className="title line-clamp-1 text-xl no-underline" />
-						<Skeleton className="to-muted-foreground line-clamp-1 text-sm" />
-						<Skeleton className="text-muted-foreground text-xs font-light" />
-					</div>
-				</li>
-			))}
-		</ul>
+		<section className="py-24">
+			<div className="container max-w-3xl xl:max-w-5xl">
+				<Skeleton className="mb-12 h-9 w-40" />
+				<Skeleton className="mb-12 h-9 w-full sm:w-1/2" />
+				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+					{Array.from({ length: 4 }).map((_, i) => (
+						<Card key={i} className="h-full">
+							<CardContent>
+								<Skeleton className="aspect-video w-full rounded-lg" />
+							</CardContent>
+							<CardHeader>
+								<Skeleton className="h-6 w-3/4" />
+								<Skeleton className="h-5 w-24" />
+							</CardHeader>
+							<CardContent className="flex flex-col gap-4">
+								<div className="flex flex-col gap-1">
+									<Skeleton className="h-4 w-full" />
+									<Skeleton className="h-4 w-5/6" />
+								</div>
+								<div className="flex gap-1">
+									<Skeleton className="h-5 w-16" />
+									<Skeleton className="h-5 w-16" />
+								</div>
+							</CardContent>
+						</Card>
+					))}
+				</div>
+			</div>
+		</section>
 	);
 }

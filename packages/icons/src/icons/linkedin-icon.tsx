@@ -11,5 +11,5 @@ export const LinkedInIcon = createIcon(
 			},
 		],
 	],
-	{ color: "#0077B7" },
+	{ color: "#0077B7", viewBox: "0 0 382 382" },
 );

@@ -1,10 +1,11 @@
 "use client";
 
-import { cn } from "@mingull/ui/lib/utils";
 import { Badge } from "@mingull/ui/c/badge";
-import { useNavigation } from "./navigation";
-import { useId } from "react";
+import { Button } from "@mingull/ui/c/button";
+import { cn } from "@mingull/ui/lib/utils";
 import { useTranslations } from "next-intl";
+import { useId } from "react";
+import { useNavigation } from "./navigation";
 
 export default function Footer() {
 	const navigation = useNavigation();
@@ -22,11 +23,11 @@ export default function Footer() {
 				"py-8": !isHorizontal,
 			})}
 		>
-			<div className="container mx-0 max-w-3xl px-4 sm:mx-auto">
+			<div className="container mx-auto max-w-5xl px-8">
 				<div
 					className={cn("flex w-full", {
 						"flex-row items-start justify-between gap-12": isHorizontal,
-						"flex-col items-center gap-6 text-center": !isHorizontal,
+						"flex-col items-center gap-8 text-center": !isHorizontal,
 					})}
 				>
 					{/* Title Section */}
@@ -42,7 +43,7 @@ export default function Footer() {
 					{/* Group Navigation Section */}
 					<div
 						className={cn("flex w-full", {
-							"flex-col items-center gap-8": !isHorizontal,
+							"flex-col items-center gap-6": !isHorizontal,
 							"flex-row justify-end gap-12": isHorizontal,
 						})}
 					>
@@ -61,11 +62,11 @@ export default function Footer() {
 										{group.label}
 									</p>
 								: showHeader ?
-									<p className="min-w-full font-semibold">{typeof group.header === "function" ? group.header(new Date().getFullYear()) : group.header}</p>
+									<p className="sm:flex-1 sm:text-left">{typeof group.header === "function" ? group.header(new Date().getFullYear()) : group.header}</p>
 								:	null;
 
 							const footerContent =
-								group.footer ? <p className="min-w-full font-semibold">{typeof group.footer === "function" ? group.footer(t) : group.footer}</p> : null;
+								group.footer ? <p className="sm:flex-1 sm:text-right">{typeof group.footer === "function" ? group.footer(t) : group.footer}</p> : null;
 
 							return (
 								<div
@@ -73,16 +74,15 @@ export default function Footer() {
 									className={cn("text-foreground", {
 										"text-center": !isGroupHorizontal,
 										"text-muted-foreground": group.muted,
-										"flex w-full items-center justify-center sm:gap-22": isGroupHorizontal,
-										"grid grid-cols-3": group.header,
+										"flex w-full flex-col items-center justify-center gap-4": isGroupHorizontal,
+										"sm:flex-row": isGroupHorizontal && group.header,
 									})}
 								>
 									{labelContent}
 
 									<ul
-										className={cn("space-y-1", {
-											"flex w-full flex-wrap justify-center space-y-0 space-x-1 text-base sm:space-x-6": isGroupHorizontal,
-											"justify-evenly": !group.header,
+										className={cn("flex flex-col gap-1", {
+											"flex-row flex-wrap justify-center gap-3 text-base sm:gap-6": isGroupHorizontal,
 										})}
 									>
 										{group.items.map((item) => {
@@ -95,25 +95,40 @@ export default function Footer() {
 														"cursor-not-allowed opacity-50": item.disabled,
 													})}
 												>
-													<a
-														href={item.href}
-														target={item.external ? "_blank" : undefined}
-														rel={item.external ? "noopener noreferrer" : undefined}
-														className={cn("flex items-center gap-2 hover:underline", {
-															"justify-center gap-6": isGroupHorizontal,
-														})}
-													>
-														{ItemIcon && (
-															<ItemIcon
-																className={cn("mr-2 h-4 w-4", {
-																	"mr-0 h-6 w-6": isGroupHorizontal,
-																	"text-muted-foreground": group.muted,
-																})}
-															/>
-														)}
-														{(group.orientation === "vertical" || !item.iconOnly) && item.label}
-														{item.badge && <Badge>{item.badge}</Badge>}
-													</a>
+													{item.iconOnly && ItemIcon ?
+														<Button asChild variant="ghost" size="icon">
+															<a
+																href={item.href}
+																aria-label={item.label}
+																target={item.external ? "_blank" : undefined}
+																rel={item.external ? "noopener noreferrer" : undefined}
+															>
+																<ItemIcon className="text-muted-foreground" aria-hidden="true" />
+															</a>
+														</Button>
+													:	<a
+															href={item.href}
+															target={item.external ? "_blank" : undefined}
+															rel={item.external ? "noopener noreferrer" : undefined}
+															className={cn(
+																"hover:text-foreground focus-visible:ring-ring flex items-center gap-2 rounded-sm transition-colors hover:underline focus-visible:ring-2 focus-visible:outline-none",
+																{
+																	"justify-center gap-6": isGroupHorizontal,
+																},
+															)}
+														>
+															{ItemIcon && (
+																<ItemIcon
+																	className={cn("mr-2 h-4 w-4", {
+																		"mr-0 h-6 w-6": isGroupHorizontal,
+																		"text-muted-foreground": group.muted,
+																	})}
+																/>
+															)}
+															{(group.orientation === "vertical" || !item.iconOnly) && item.label}
+															{item.badge && <Badge>{item.badge}</Badge>}
+														</a>
+													}
 												</li>
 											);
 										})}

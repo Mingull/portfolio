@@ -1,12 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
+import { parseHighlightedLines, remarkCodeMetadata } from "@/lib/remark-code-metadata";
+import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "@mingull/ui/c/code-block";
+import { highlightCode } from "@mingull/ui/lib/highlighter";
+import { cn } from "@mingull/ui/lib/utils";
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import React, { JSX } from "react";
 import rehypeSlug from "rehype-slug";
 import { highlight } from "sugar-high";
-import { remarkCodeMetadata } from "@/lib/remark-code-metadata";
-import { CodeBlock } from "./code-block";
-import { cn } from "@mingull/ui/lib/utils";
 
 const Code = ({ children, ...props }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>) => {
 	const sourceCode = String(children).replace(/\r?\n$/, "");
@@ -14,11 +16,68 @@ const Code = ({ children, ...props }: React.DetailedHTMLProps<React.HTMLAttribut
 	return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} className={cn("bg-muted/70 rounded px-1.5 py-0.5 font-mono text-[0.9em]", props.className)} />;
 };
 
-const Pre = ({ children, "data-filename": filename }: React.DetailedHTMLProps<React.HTMLAttributes<HTMLPreElement>, HTMLPreElement> & { "data-filename"?: string }) => {
-	const codeElement = React.Children.toArray(children).find((child) => React.isValidElement(child));
-	const codeFilename = React.isValidElement(codeElement) ? (codeElement.props as { "data-filename"?: string })["data-filename"] : undefined;
+const getDiffVariant = (line: string) =>
+	line.startsWith("+") ? "added"
+	: line.startsWith("-") ? "removed"
+	: "default";
 
-	return <CodeBlock filename={filename ?? codeFilename}>{children}</CodeBlock>;
+const Pre = async ({
+	children,
+	"data-filename": filename,
+	"data-highlight": highlight,
+	...props
+}: React.DetailedHTMLProps<React.HTMLAttributes<HTMLPreElement>, HTMLPreElement> & { "data-filename"?: string; "data-highlight"?: string }) => {
+	const codeElement = React.Children.toArray(children).find((child) =>
+		React.isValidElement<{ children?: React.ReactNode; className?: string; "data-filename"?: string; "data-highlight"?: string }>(child),
+	);
+	if (
+		!React.isValidElement<{ children?: React.ReactNode; className?: string; "data-filename"?: string; "data-highlight"?: string }>(codeElement) ||
+		typeof codeElement.props.children !== "string"
+	) {
+		return <pre {...props}>{children}</pre>;
+	}
+
+	const code = codeElement.props.children.replace(/\r?\n$/, "");
+	const t = await getTranslations("common");
+	const language = codeElement.props.className?.match(/(?:^|\s)language-([^\s]+)/)?.[1];
+	const displayFilename = filename ?? codeElement.props["data-filename"];
+	const sourceLines = code.split("\n");
+	const highlightMetadata = highlight ?? codeElement.props["data-highlight"];
+	const highlightedLines = highlightMetadata !== undefined ? parseHighlightedLines(highlightMetadata, sourceLines.length) : null;
+	const displayLines = sourceLines.map((line) => (getDiffVariant(line) === "default" ? line : line.slice(1)));
+	const lines = language ? await highlightCode(displayLines.join("\n"), language) : null;
+
+	const actions = (
+		<CodeBlockActions>
+			<CodeBlockCopyButton value={code} copyLabel={t("copy")} copiedLabel={t("copied")} copyFailedLabel={t("copyFailed")} />
+		</CodeBlockActions>
+	);
+
+	return (
+		<CodeBlock className="my-6">
+			{displayFilename ?
+				<CodeBlockHeader>
+					<CodeBlockTitle>{displayFilename}</CodeBlockTitle>
+					{actions}
+				</CodeBlockHeader>
+			:	actions}
+			<CodeBlockContent lineNumbers={language !== "bash"}>
+				{sourceLines.map((line, index) => (
+					<CodeBlockLine
+						key={index}
+						variant={
+							getDiffVariant(line) !== "default" ? getDiffVariant(line)
+							: highlightedLines?.has(index + 1) ?
+								"highlighted"
+							:	"default"
+						}
+					>
+						{lines?.[index] ?? displayLines[index]}
+					</CodeBlockLine>
+				))}
+			</CodeBlockContent>
+		</CodeBlock>
+	);
 };
 
 const CustomHeader = (as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") => {

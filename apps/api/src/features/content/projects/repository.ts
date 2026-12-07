@@ -14,24 +14,18 @@ export const createProjectRepository = (db: DBLike) => ({
 								[{ publishedAt: { gt: cursor.publishedAt } }, { publishedAt: { eq: cursor.publishedAt }, id: { gt: cursor.id } }]
 							:	[{ publishedAt: { lt: cursor.publishedAt } }, { publishedAt: { eq: cursor.publishedAt }, id: { lt: cursor.id } }],
 					}
-				:	{
-						typeKey: { eq: CONTENT_TYPES.PROJECT },
-					},
+				:	{ typeKey: { eq: CONTENT_TYPES.PROJECT } },
 			orderBy: { publishedAt: order, id: order },
 			limit: limit + 1,
 			with: {
 				translations: {
-					where: {
-						locale: { eq: locale },
-					},
+					where: { locale: { eq: locale } },
 					limit: 1,
 				},
 				type: true,
 				status: true,
 				tags: {
-					with: {
-						tag: true,
-					},
+					with: { tag: true },
 					columns: {
 						contentId: false,
 						tagId: false,
@@ -59,6 +53,16 @@ export const createProjectRepository = (db: DBLike) => ({
 	},
 	findBySlug: async (locale: string, slug: string) => {
 		const post = await db.query.content.findFirst({
+			// columns: {
+			// 	id: true,
+			// 	author: true,
+			// 	readingTime: true,
+			// 	featured: true,
+			// 	image: true,
+			// 	publishedAt: true,
+			// 	createdAt: true,
+			// 	updatedAt: true,
+			// },
 			where: {
 				translations: {
 					locale: { eq: locale },
@@ -68,16 +72,12 @@ export const createProjectRepository = (db: DBLike) => ({
 			},
 			with: {
 				translations: {
-					where: {
-						locale: { eq: locale },
-					},
+					where: { locale: { eq: locale } },
 					limit: 1,
 				},
 				type: true,
 				status: true,
-				tags: {
-					with: { tag: true },
-				},
+				tags: { with: { tag: true } },
 			},
 		});
 
