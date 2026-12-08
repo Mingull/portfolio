@@ -18,7 +18,7 @@ const pool = mysql.createPool({
 export const db = drizzle({
 	client: pool.pool,
 	relations,
-	logger: true,
+	logger: process.env.NODE_ENV === "development" ? true : false,
 });
 
 export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
