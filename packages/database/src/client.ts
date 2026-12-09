@@ -10,15 +10,17 @@ if (!databaseUrl) {
 
 const pool = mysql.createPool({
 	uri: databaseUrl,
+	enableKeepAlive: true,
+	allowPublicKeyRetrieval: true,
 	charset: "utf8mb4",
 	supportBigNumbers: true,
 	bigNumberStrings: true,
 });
 
 export const db = drizzle({
-	client: pool.pool,
+	client: pool,
 	relations,
-	logger: process.env.NODE_ENV === "development" ? true : false,
+	logger: process.env.NODE_ENV === "development",
 });
 
 export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
